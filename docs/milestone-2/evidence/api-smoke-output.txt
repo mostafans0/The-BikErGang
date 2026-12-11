@@ -1,0 +1,86 @@
+$ cd server && npm run smoke
+
+> bikergang-api@1.0.0 smoke
+> node scripts/api-smoke.mjs
+
+BikErGang API smoke test — http://localhost:4000 — 2026-12-11T19:40:32.304Z
+Two throw-away accounts (*@example.test), random passwords generated at runtime (not shown).
+
+#   Result  Request                           Expect  Got  Step
+--  ------  --------------------------------  ------  ---  ----
+1   PASS    GET /api/health                   200     200  Health check
+2   PASS    GET /api/auth/me                  200     200  Who am I, no cookie -> user null
+3   PASS    GET /api/cart                     401     401  UNAUTHORIZED: cart, no cookie
+4   PASS    GET /api/outfits                  401     401  UNAUTHORIZED: outfits, no cookie
+5   PASS    GET /api/motorcycles              401     401  UNAUTHORIZED: motorcycles, no cookie
+6   PASS    POST /api/outfits                 401     401  UNAUTHORIZED: create outfit, no cookie
+7   PASS    GET /api/cart                     401     401  UNAUTHORIZED: forged session cookie
+8   PASS    POST /api/auth/register           400     400  Register: invalid input
+9   PASS    POST /api/auth/register           201     201  Register user A
+10  PASS    POST /api/auth/register           409     409  Register user A again -> conflict
+11  PASS    POST /api/auth/logout             204     204  Logout user A
+12  PASS    POST /api/auth/login              401     401  Login A, wrong password
+13  PASS    POST /api/auth/login              200     200  Login user A
+14  PASS    GET /api/auth/me                  200     200  Who am I (A)
+15  PASS    GET /api/motorcycles              200     200  Motorcycles: list (empty)
+16  PASS    POST /api/motorcycles             201     201  Motorcycles: create
+17  PASS    POST /api/motorcycles             400     400  Motorcycles: create invalid
+18  PASS    POST /api/motorcycles             409     409  Motorcycles: create duplicate
+19  PASS    POST /api/motorcycles             403     403  CSRF: create from a foreign Origin
+20  PASS    GET /api/motorcycles/:id          200     200  Motorcycles: get one
+21  PASS    GET /api/motorcycles/:id          404     404  Motorcycles: get unknown id
+22  PASS    PATCH /api/motorcycles/:id        200     200  Motorcycles: update
+23  PASS    PATCH /api/motorcycles/:id        400     400  Motorcycles: update, empty body
+24  PASS    POST /api/outfits                 201     201  Outfits: create (server scores it)
+25  PASS    POST /api/outfits                 400     400  Outfits: create, empty name
+26  PASS    POST /api/outfits                 400     400  Outfits: create, colour not sold
+27  PASS    POST /api/outfits                 400     400  Outfits: create, size not stocked
+28  PASS    POST /api/outfits                 400     400  Outfits: create, unknown product
+29  PASS    POST /api/outfits                 400     400  Outfits: create, client-supplied scores
+30  PASS    POST /api/outfits                 409     409  Outfits: create, duplicate name
+31  PASS    GET /api/outfits                  200     200  Outfits: list
+32  PASS    GET /api/outfits/:id              200     200  Outfits: get one
+33  PASS    PATCH /api/outfits/:id            200     200  Outfits: update colour + size
+34  PASS    GET /api/outfits/:id              404     404  Outfits: get unknown id
+35  PASS    GET /api/outfits/not-a-uuid       404     404  Outfits: get malformed id
+36  PASS    GET /api/cart                     200     200  Cart: read (empty)
+37  PASS    POST /api/cart/items              201     201  Cart: add a line
+38  PASS    POST /api/cart/items              200     200  Cart: add same variant -> quantity up
+39  PASS    POST /api/cart/items              400     400  Cart: add, negative quantity
+40  PASS    POST /api/cart/items              400     400  Cart: add, unknown product
+41  PASS    POST /api/cart/items              400     400  Cart: add, colour not sold
+42  PASS    POST /api/cart/items              400     400  Cart: add, size not stocked
+43  PASS    POST /api/cart/items              400     400  Cart: add, client-supplied price
+44  PASS    PATCH /api/cart/items/:id         200     200  Cart: update quantity
+45  PASS    PATCH /api/cart/items/:id         400     400  Cart: update, quantity 0
+46  PASS    PATCH /api/cart/items/not-a-uuid  400     400  Cart: update, malformed id
+47  PASS    POST /api/cart/outfit             200     200  Cart: add saved outfit
+48  PASS    POST /api/cart/outfit             400     400  Cart: add outfit, one invalid piece
+49  PASS    POST /api/cart/outfit             400     400  Cart: add outfit, neither items nor id
+50  PASS    GET /api/cart                     200     200  Cart: read (server totals)
+51  PASS    POST /api/auth/register           201     201  Register user B
+52  PASS    GET /api/outfits/:id              404     404  B reads A's outfit -> 404
+53  PASS    PATCH /api/outfits/:id            404     404  B renames A's outfit -> 404
+54  PASS    DELETE /api/outfits/:id           404     404  B deletes A's outfit -> 404
+55  PASS    GET /api/motorcycles/:id          404     404  B reads A's motorcycle -> 404
+56  PASS    DELETE /api/motorcycles/:id       404     404  B deletes A's motorcycle -> 404
+57  PASS    PATCH /api/cart/items/:id         404     404  B changes A's cart line -> 404
+58  PASS    DELETE /api/cart/items/:id        404     404  B deletes A's cart line -> 404
+59  PASS    POST /api/cart/outfit             404     404  B adds A's outfit to cart -> 404
+60  PASS    GET /api/cart                     200     200  B's own cart is empty
+61  PASS    POST /api/auth/logout             204     204  Logout user B
+62  PASS    GET /api/outfits/:id              200     200  A's outfit unchanged after B's attempts
+63  PASS    DELETE /api/cart/items/:id        204     204  Cart: delete a line
+64  PASS    DELETE /api/cart/items/:id        404     404  Cart: delete same line again
+65  PASS    DELETE /api/outfits/:id           204     204  Outfits: delete
+66  PASS    DELETE /api/outfits/:id           404     404  Outfits: delete again
+67  PASS    DELETE /api/motorcycles/:id       204     204  Motorcycles: delete
+68  PASS    DELETE /api/motorcycles/:id       404     404  Motorcycles: delete again
+69  PASS    DELETE /api/cart                  204     204  Cart: clear
+70  PASS    GET /api/cart                     200     200  Cart: read (empty again)
+71  PASS    POST /api/auth/logout             204     204  Logout user A
+72  PASS    GET /api/cart                     401     401  UNAUTHORIZED: old cookie after logout
+
+72 passed, 0 failed, 72 steps, 2.5 s
+Cleanup: cart lines, outfits and motorcycles created by this run were deleted; both accounts were signed out.
+# exit code: 0

@@ -5,14 +5,21 @@ import { formatPrice } from '@/lib/money'
 import { Stars } from '@/components/Stars'
 import { EmptyState } from '@/components/EmptyState'
 import { useStore } from '@/store'
+import { useToast } from '@/components/Toast'
+import { describeAdd } from '@/features/shop/cart'
+import { canTryOn, tryOnUrl } from '@/features/shop/tryOn'
 
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>()
   const product = slug ? getProduct(slug) : undefined
-  const { addToCart, toggleWishlist, isWishlisted } = useStore()
+  const { addToCart, cartMatch, cart, toggleWishlist, isWishlisted } = useStore()
+  const notify = useToast()
   const [size, setSize] = useState<string | null>(null)
+  // Colour: null = the default (first) colourway, so the picker needs no effect
+  // to reset when navigating between products.
+  const [colorChoice, setColorChoice] = useState<string | null>(null)
   const [qty, setQty] = useState(1)
-  const [added, setAdded] = useState(false)
+  const [sizeError, setSizeError] = useState(false)
 
   if (!product) {
     return (
@@ -29,10 +36,26 @@ export default function ProductDetail() {
   }
 
   const sizes = product.sizes.length ? product.sizes : ['One size']
+  const hasSizes = product.sizes.length > 0
+  const color = colorChoice && product.colors.includes(colorChoice) ? colorChoice : product.colors[0]
+  // 'One size' is a display placeholder, not a real variant.
+  const variantSize = hasSizes && size && product.sizes.includes(size) ? size : undefined
+  const match = cartMatch(product.slug, color, variantSize)
+  const inCartQty = cart.find((l) => l.slug === product.slug && l.color === color && l.size === variantSize)?.qty ?? 0
+  const tryable = canTryOn(product)
+
   const add = () => {
-    addToCart(product.slug, qty)
-    setAdded(true)
-    setTimeout(() => setAdded(false), 1800)
+    if (hasSizes && !variantSize) {
+      setSizeError(true)
+      notify({ tone: 'error', message: 'Choose a size first.' })
+      return
+    }
+    const r = addToCart({ slug: product.slug, color, size: variantSize, qty, addedFrom: 'shop' })
+    notify({
+      tone: r.status === 'invalid' ? 'error' : 'success',
+      message: describeAdd(r, product.name),
+      action: r.status === 'invalid' ? undefined : { label: 'View cart', to: '/cart' },
+    })
   }
 
   return (
@@ -55,6 +78,32 @@ export default function ProductDetail() {
           <p className="mt-4 font-mono text-xl">{formatPrice(product.price)}</p>
           <p className="mt-6 leading-7 text-[var(--color-muted-foreground)]">{product.description || product.shortDescription}</p>
 
+          {product.colors.length > 0 && (
+            <fieldset className="mt-7">
+              <legend className="text-sm font-bold">
+                Colour <span className="font-normal text-[var(--color-muted-foreground)]">· {color}</span>
+              </legend>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {product.colors.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setColorChoice(c)}
+                    aria-pressed={color === c}
+                    className="grid min-h-11 place-items-center border px-3 text-sm"
+                    style={
+                      color === c
+                        ? { borderColor: 'var(--color-primary)', color: 'var(--color-primary)' }
+                        : { borderColor: 'var(--color-border)' }
+                    }
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
           <fieldset className="mt-7">
             <legend className="text-sm font-bold">Select size</legend>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -62,7 +111,10 @@ export default function ProductDetail() {
                 <button
                   key={s}
                   type="button"
-                  onClick={() => setSize(s)}
+                  onClick={() => {
+                    setSize(s)
+                    setSizeError(false)
+                  }}
                   aria-pressed={size === s}
                   className="grid min-h-11 min-w-11 place-items-center border px-3 text-sm"
                   style={
@@ -75,6 +127,11 @@ export default function ProductDetail() {
                 </button>
               ))}
             </div>
+            {sizeError && (
+              <p role="alert" className="mt-2 text-sm text-[var(--color-destructive)]">
+                Choose a size to add this to your cart.
+              </p>
+            )}
           </fieldset>
 
           <div className="mt-7 flex items-center gap-3">
@@ -88,7 +145,7 @@ export default function ProductDetail() {
               </button>
             </div>
             <button type="button" onClick={add} className="btn-primary flex-1">
-              {added ? '✓ Added to cart' : 'Add to cart'}
+              {match === 'exact' ? 'Add another' : 'Add to cart'}
             </button>
             <button
               type="button"
@@ -101,11 +158,27 @@ export default function ProductDetail() {
               {isWishlisted(product.slug) ? '♥' : '♡'}
             </button>
           </div>
-          {added && (
+          {/* Cart state for the selected variant. Never a stock claim — the
+              catalogue has no availability data. */}
+          {match !== 'none' && (
             <p role="status" className="mt-3 text-sm text-[var(--color-success)]">
-              Added {qty} × {product.name}
-              {size ? ` (size ${size})` : ''} to your cart.
+              {match === 'exact' ? (
+                <>
+                  ✓ In your cart{inCartQty > 1 ? ` (${inCartQty})` : ''}
+                  {variantSize || color ? ` — ${[color, variantSize ? `size ${variantSize}` : ''].filter(Boolean).join(', ')}` : ''}.{' '}
+                </>
+              ) : (
+                <>In your cart in another size or colour. </>
+              )}
+              <Link to="/cart" className="underline underline-offset-2">
+                View cart
+              </Link>
             </p>
+          )}
+          {tryable && (
+            <Link to={tryOnUrl(product.slug, color, variantSize)} className="btn-secondary mt-4 w-full">
+              Try it on in the fitting room
+            </Link>
           )}
         </div>
       </div>

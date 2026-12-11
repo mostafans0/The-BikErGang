@@ -1,0 +1,2122 @@
+[
+  {
+    "step": 1,
+    "name": "Health check",
+    "method": "GET",
+    "path": "/api/health",
+    "as": null,
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "none",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "step": 2,
+    "name": "Who am I, no cookie -> user null",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "as": null,
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "none",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "user": null
+    }
+  },
+  {
+    "step": 3,
+    "name": "UNAUTHORIZED: cart, no cookie",
+    "method": "GET",
+    "path": "/api/cart",
+    "as": null,
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "none",
+    "status": 401,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Sign in to continue."
+      },
+      "requestId": "9593dd3e-2057-41af-b0a6-8deec94a6632"
+    }
+  },
+  {
+    "step": 4,
+    "name": "UNAUTHORIZED: outfits, no cookie",
+    "method": "GET",
+    "path": "/api/outfits",
+    "as": null,
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "none",
+    "status": 401,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Sign in to continue."
+      },
+      "requestId": "0682cb2a-c446-4710-98b0-7d0628018050"
+    }
+  },
+  {
+    "step": 5,
+    "name": "UNAUTHORIZED: motorcycles, no cookie",
+    "method": "GET",
+    "path": "/api/motorcycles",
+    "as": null,
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "none",
+    "status": 401,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Sign in to continue."
+      },
+      "requestId": "2db45607-2803-46c9-9ff1-f4dfc19e9b2d"
+    }
+  },
+  {
+    "step": 6,
+    "name": "UNAUTHORIZED: create outfit, no cookie",
+    "method": "POST",
+    "path": "/api/outfits",
+    "as": null,
+    "request": {
+      "name": "x",
+      "measurements": {
+        "heightCm": 180,
+        "chestCm": 100,
+        "waistCm": 86,
+        "hipCm": 98
+      },
+      "items": [
+        {
+          "slot": "jacket",
+          "productSlug": "agv-horizon-leather-jacket",
+          "colorName": "Navy",
+          "size": "M"
+        },
+        {
+          "slot": "pants",
+          "productSlug": "agv-apex-riding-trouser",
+          "colorName": "Black/Red",
+          "size": "M"
+        },
+        {
+          "slot": "boots",
+          "productSlug": "tcx-nomad-touring-boot",
+          "colorName": "Grey",
+          "size": "43"
+        }
+      ]
+    },
+    "extraHeaders": null,
+    "sentCookie": "none",
+    "status": 401,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Sign in to continue."
+      },
+      "requestId": "d28c0b16-8722-4702-b46c-2b08b12217fd"
+    }
+  },
+  {
+    "step": 7,
+    "name": "UNAUTHORIZED: forged session cookie",
+    "method": "GET",
+    "path": "/api/cart",
+    "as": null,
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "bg_session=<redacted>",
+    "status": 401,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Your session has expired. Please sign in again."
+      },
+      "requestId": "d0a1dfba-1f53-4dc0-8e65-2ba1bd7d10d1"
+    }
+  },
+  {
+    "step": 8,
+    "name": "Register: invalid input",
+    "method": "POST",
+    "path": "/api/auth/register",
+    "as": null,
+    "request": {
+      "name": "",
+      "email": "not-an-email",
+      "password": "short"
+    },
+    "extraHeaders": null,
+    "sentCookie": "none",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some fields are invalid.",
+        "fields": {
+          "name": "Name is required.",
+          "email": "Enter a valid e-mail address.",
+          "password": "Password must be at least 8 characters."
+        }
+      },
+      "requestId": "4327d437-16cc-4936-af0f-f9362c5b57f0"
+    }
+  },
+  {
+    "step": 9,
+    "name": "Register user A",
+    "method": "POST",
+    "path": "/api/auth/register",
+    "as": "A",
+    "request": {
+      "name": "Smoke Rider A",
+      "email": "smoke-55250af6-a@example.test",
+      "password": "<redacted>"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 201,
+    "setCookie": [
+      "bg_session=<redacted>; Max-Age=7200; Path=/; Expires=Fri, 11 Dec 2026 21:34:30 GMT; HttpOnly; SameSite=Lax"
+    ],
+    "response": {
+      "user": {
+        "id": "eccc4bd1-55b4-41e4-ad8b-760b5ab77b9c",
+        "email": "smoke-55250af6-a@example.test",
+        "name": "Smoke Rider A",
+        "createdAt": "2026-12-11T19:34:30.562Z"
+      }
+    }
+  },
+  {
+    "step": 10,
+    "name": "Register user A again -> conflict",
+    "method": "POST",
+    "path": "/api/auth/register",
+    "as": null,
+    "request": {
+      "name": "Smoke Rider A",
+      "email": "smoke-55250af6-a@example.test",
+      "password": "<redacted>"
+    },
+    "extraHeaders": null,
+    "sentCookie": "none",
+    "status": 409,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "CONFLICT",
+        "message": "An account with this e-mail already exists.",
+        "fields": {
+          "email": "Already registered."
+        }
+      },
+      "requestId": "c0ec2d4e-9f6a-4c8b-9b16-3be603a65aad"
+    }
+  },
+  {
+    "step": 11,
+    "name": "Logout user A",
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 204,
+    "setCookie": [
+      "bg_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Lax"
+    ],
+    "response": null
+  },
+  {
+    "step": 12,
+    "name": "Login A, wrong password",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "as": null,
+    "request": {
+      "email": "smoke-55250af6-a@example.test",
+      "password": "wrong-password-123"
+    },
+    "extraHeaders": null,
+    "sentCookie": "none",
+    "status": 401,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Incorrect e-mail or password."
+      },
+      "requestId": "898782ef-4d0c-4be0-96de-6ae780e46abc"
+    }
+  },
+  {
+    "step": 13,
+    "name": "Login user A",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "as": "A",
+    "request": {
+      "email": "smoke-55250af6-a@example.test",
+      "password": "<redacted>"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [
+      "bg_session=<redacted>; Max-Age=7200; Path=/; Expires=Fri, 11 Dec 2026 21:34:31 GMT; HttpOnly; SameSite=Lax"
+    ],
+    "response": {
+      "user": {
+        "id": "eccc4bd1-55b4-41e4-ad8b-760b5ab77b9c",
+        "email": "smoke-55250af6-a@example.test",
+        "name": "Smoke Rider A",
+        "createdAt": "2026-12-11T19:34:30.562Z"
+      }
+    }
+  },
+  {
+    "step": 14,
+    "name": "Who am I (A)",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "user": {
+        "id": "eccc4bd1-55b4-41e4-ad8b-760b5ab77b9c",
+        "email": "smoke-55250af6-a@example.test",
+        "name": "Smoke Rider A",
+        "createdAt": "2026-12-11T19:34:30.562Z"
+      }
+    }
+  },
+  {
+    "step": 15,
+    "name": "Motorcycles: list (empty)",
+    "method": "GET",
+    "path": "/api/motorcycles",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "motorcycles": []
+    }
+  },
+  {
+    "step": 16,
+    "name": "Motorcycles: create",
+    "method": "POST",
+    "path": "/api/motorcycles",
+    "as": "A",
+    "request": {
+      "year": 2024,
+      "make": "Triumph",
+      "model": "Trident 660",
+      "category": "Naked",
+      "engineCc": 660
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 201,
+    "setCookie": [],
+    "response": {
+      "motorcycle": {
+        "id": "86e16e1c-e9dd-4121-bd86-fc4aa9fa1f78",
+        "year": 2024,
+        "make": "Triumph",
+        "model": "Trident 660",
+        "category": "Naked",
+        "engineCc": 660,
+        "isActive": true,
+        "createdAt": "2026-12-11T19:34:31.466Z",
+        "updatedAt": "2026-12-11T19:34:31.466Z"
+      }
+    }
+  },
+  {
+    "step": 17,
+    "name": "Motorcycles: create invalid",
+    "method": "POST",
+    "path": "/api/motorcycles",
+    "as": "A",
+    "request": {
+      "year": 1800,
+      "make": "Y",
+      "model": "",
+      "category": "Spaceship"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some fields are invalid.",
+        "fields": {
+          "year": "Year must be 1950 or later.",
+          "make": "Manufacturer looks too short.",
+          "model": "Model is required.",
+          "category": "Category must be one of: Naked, Sport, Touring, Adventure, Cruiser, Scooter."
+        }
+      },
+      "requestId": "d38a5367-266f-4ac1-be3b-a5e99404b6a9"
+    }
+  },
+  {
+    "step": 18,
+    "name": "Motorcycles: create duplicate",
+    "method": "POST",
+    "path": "/api/motorcycles",
+    "as": "A",
+    "request": {
+      "year": 2024,
+      "make": "triumph",
+      "model": "trident 660",
+      "category": "Naked"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 409,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "CONFLICT",
+        "message": "This motorcycle is already in your garage.",
+        "fields": {
+          "model": "Already in your garage."
+        }
+      },
+      "requestId": "1ada563a-1075-4582-867c-d88a174ecf61"
+    }
+  },
+  {
+    "step": 19,
+    "name": "CSRF: create from a foreign Origin",
+    "method": "POST",
+    "path": "/api/motorcycles",
+    "as": "A",
+    "request": {
+      "year": 2020,
+      "make": "Honda",
+      "model": "CB650R",
+      "category": "Naked"
+    },
+    "extraHeaders": {
+      "Origin": "http://evil.example"
+    },
+    "sentCookie": "session of A",
+    "status": 403,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Requests from this origin are not allowed."
+      },
+      "requestId": "1d62e006-12d1-43f6-960a-103c1ede95e2"
+    }
+  },
+  {
+    "step": 20,
+    "name": "Motorcycles: get one",
+    "method": "GET",
+    "path": "/api/motorcycles/86e16e1c-e9dd-4121-bd86-fc4aa9fa1f78",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "motorcycle": {
+        "id": "86e16e1c-e9dd-4121-bd86-fc4aa9fa1f78",
+        "year": 2024,
+        "make": "Triumph",
+        "model": "Trident 660",
+        "category": "Naked",
+        "engineCc": 660,
+        "isActive": true,
+        "createdAt": "2026-12-11T19:34:31.466Z",
+        "updatedAt": "2026-12-11T19:34:31.466Z"
+      }
+    }
+  },
+  {
+    "step": 21,
+    "name": "Motorcycles: get unknown id",
+    "method": "GET",
+    "path": "/api/motorcycles/2663f552-c327-48c3-85df-b690b5ef1bd0",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Motorcycle not found."
+      },
+      "requestId": "510c2afc-8f80-4637-aa0a-e697ea495a5e"
+    }
+  },
+  {
+    "step": 22,
+    "name": "Motorcycles: update",
+    "method": "PATCH",
+    "path": "/api/motorcycles/86e16e1c-e9dd-4121-bd86-fc4aa9fa1f78",
+    "as": "A",
+    "request": {
+      "model": "Trident 660 Special"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "motorcycle": {
+        "id": "86e16e1c-e9dd-4121-bd86-fc4aa9fa1f78",
+        "year": 2024,
+        "make": "Triumph",
+        "model": "Trident 660 Special",
+        "category": "Naked",
+        "engineCc": 660,
+        "isActive": true,
+        "createdAt": "2026-12-11T19:34:31.466Z",
+        "updatedAt": "2026-12-11T19:34:31.590Z"
+      }
+    }
+  },
+  {
+    "step": 23,
+    "name": "Motorcycles: update, empty body",
+    "method": "PATCH",
+    "path": "/api/motorcycles/86e16e1c-e9dd-4121-bd86-fc4aa9fa1f78",
+    "as": "A",
+    "request": {},
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Send at least one field to change."
+      },
+      "requestId": "cd4c5a6f-44cd-4e3c-a3e6-ec935d8cad2e"
+    }
+  },
+  {
+    "step": 24,
+    "name": "Outfits: create (server scores it)",
+    "method": "POST",
+    "path": "/api/outfits",
+    "as": "A",
+    "request": {
+      "name": "Smoke outfit",
+      "measurements": {
+        "heightCm": 180,
+        "chestCm": 100,
+        "waistCm": 86,
+        "hipCm": 98
+      },
+      "items": [
+        {
+          "slot": "jacket",
+          "productSlug": "agv-horizon-leather-jacket",
+          "colorName": "Navy",
+          "size": "M"
+        },
+        {
+          "slot": "pants",
+          "productSlug": "agv-apex-riding-trouser",
+          "colorName": "Black/Red",
+          "size": "M"
+        },
+        {
+          "slot": "boots",
+          "productSlug": "tcx-nomad-touring-boot",
+          "colorName": "Grey",
+          "size": "43"
+        }
+      ]
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 201,
+    "setCookie": [],
+    "response": {
+      "outfit": {
+        "id": "09643184-9ad5-46c3-99da-171f45719b6f",
+        "name": "Smoke outfit",
+        "measurements": {
+          "heightCm": 180,
+          "chestCm": 100,
+          "waistCm": 86,
+          "hipCm": 98
+        },
+        "scores": {
+          "fit": 100,
+          "look": 83,
+          "overall": 93,
+          "grade": "A"
+        },
+        "items": [
+          {
+            "slot": "jacket",
+            "productSlug": "agv-horizon-leather-jacket",
+            "colorName": "Navy",
+            "size": "M"
+          },
+          {
+            "slot": "pants",
+            "productSlug": "agv-apex-riding-trouser",
+            "colorName": "Black/Red",
+            "size": "M"
+          },
+          {
+            "slot": "boots",
+            "productSlug": "tcx-nomad-touring-boot",
+            "colorName": "Grey",
+            "size": "43"
+          }
+        ],
+        "createdAt": "2026-12-11T19:34:31.622Z",
+        "updatedAt": "2026-12-11T19:34:31.622Z"
+      },
+      "assessment": {
+        "verdict": "Everything you are wearing is in your estimated size; you are missing gloves.",
+        "pieces": [
+          {
+            "slot": "jacket",
+            "name": "AGV Meridian Leather jacket",
+            "verdict": "good",
+            "idealSize": "M",
+            "chosenSize": "M",
+            "delta": 0,
+            "note": "Jacket is in your estimated size."
+          },
+          {
+            "slot": "pants",
+            "name": "AGV Streetmark Riding trouser",
+            "verdict": "good",
+            "idealSize": "M",
+            "chosenSize": "M",
+            "delta": 0,
+            "note": "Trousers are in your estimated size."
+          },
+          {
+            "slot": "boots",
+            "name": "TCX Longmile Touring boot",
+            "verdict": "good",
+            "idealSize": "L",
+            "chosenSize": "L",
+            "delta": 0,
+            "note": "Boots are in your estimated size."
+          }
+        ],
+        "missing": [
+          "gloves"
+        ]
+      }
+    }
+  },
+  {
+    "step": 25,
+    "name": "Outfits: create, empty name",
+    "method": "POST",
+    "path": "/api/outfits",
+    "as": "A",
+    "request": {
+      "name": "   ",
+      "measurements": {
+        "heightCm": 180,
+        "chestCm": 100,
+        "waistCm": 86,
+        "hipCm": 98
+      },
+      "items": [
+        {
+          "slot": "jacket",
+          "productSlug": "agv-horizon-leather-jacket",
+          "colorName": "Navy",
+          "size": "M"
+        },
+        {
+          "slot": "pants",
+          "productSlug": "agv-apex-riding-trouser",
+          "colorName": "Black/Red",
+          "size": "M"
+        },
+        {
+          "slot": "boots",
+          "productSlug": "tcx-nomad-touring-boot",
+          "colorName": "Grey",
+          "size": "43"
+        }
+      ]
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some fields are invalid.",
+        "fields": {
+          "name": "Name is required."
+        }
+      },
+      "requestId": "1700dad8-5ee0-4bcc-b603-18cb425799fc"
+    }
+  },
+  {
+    "step": 26,
+    "name": "Outfits: create, colour not sold",
+    "method": "POST",
+    "path": "/api/outfits",
+    "as": "A",
+    "request": {
+      "name": "Bad colour",
+      "measurements": {
+        "heightCm": 180,
+        "chestCm": 100,
+        "waistCm": 86,
+        "hipCm": 98
+      },
+      "items": [
+        {
+          "slot": "jacket",
+          "productSlug": "agv-horizon-leather-jacket",
+          "colorName": "Hot Pink",
+          "size": "M"
+        }
+      ]
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some outfit items are invalid.",
+        "fields": {
+          "items.0.colorName": "\"AGV Meridian Leather jacket\" does not come in \"Hot Pink\"."
+        }
+      },
+      "requestId": "cf3909a6-3375-4741-9364-bd6d0ce30ea5"
+    }
+  },
+  {
+    "step": 27,
+    "name": "Outfits: create, size not stocked",
+    "method": "POST",
+    "path": "/api/outfits",
+    "as": "A",
+    "request": {
+      "name": "Bad size",
+      "measurements": {
+        "heightCm": 180,
+        "chestCm": 100,
+        "waistCm": 86,
+        "hipCm": 98
+      },
+      "items": [
+        {
+          "slot": "jacket",
+          "productSlug": "agv-horizon-leather-jacket",
+          "colorName": "Navy",
+          "size": "XXL"
+        }
+      ]
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some outfit items are invalid.",
+        "fields": {
+          "items.0.size": "\"AGV Meridian Leather jacket\" is not stocked in size \"XXL\" (available: XS, S, M, L)."
+        }
+      },
+      "requestId": "98f61a0e-3e67-403a-8c1c-2aae3a8f2dd3"
+    }
+  },
+  {
+    "step": 28,
+    "name": "Outfits: create, unknown product",
+    "method": "POST",
+    "path": "/api/outfits",
+    "as": "A",
+    "request": {
+      "name": "Bad product",
+      "measurements": {
+        "heightCm": 180,
+        "chestCm": 100,
+        "waistCm": 86,
+        "hipCm": 98
+      },
+      "items": [
+        {
+          "slot": "jacket",
+          "productSlug": "no-such-product",
+          "colorName": "Navy",
+          "size": "M"
+        }
+      ]
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some outfit items are invalid.",
+        "fields": {
+          "items.0.productSlug": "This product is not in the catalog."
+        }
+      },
+      "requestId": "cd828ad8-ff81-47ff-b4e0-58bbb09a20cb"
+    }
+  },
+  {
+    "step": 29,
+    "name": "Outfits: create, client-supplied scores",
+    "method": "POST",
+    "path": "/api/outfits",
+    "as": "A",
+    "request": {
+      "name": "Cheat",
+      "measurements": {
+        "heightCm": 180,
+        "chestCm": 100,
+        "waistCm": 86,
+        "hipCm": 98
+      },
+      "items": [
+        {
+          "slot": "jacket",
+          "productSlug": "agv-horizon-leather-jacket",
+          "colorName": "Navy",
+          "size": "M"
+        },
+        {
+          "slot": "pants",
+          "productSlug": "agv-apex-riding-trouser",
+          "colorName": "Black/Red",
+          "size": "M"
+        },
+        {
+          "slot": "boots",
+          "productSlug": "tcx-nomad-touring-boot",
+          "colorName": "Grey",
+          "size": "43"
+        }
+      ],
+      "scores": {
+        "overall": 100
+      }
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some fields are invalid.",
+        "fields": {
+          "_": "Unrecognized key: \"scores\""
+        }
+      },
+      "requestId": "9670351d-f947-4836-afff-8d5efeff019d"
+    }
+  },
+  {
+    "step": 30,
+    "name": "Outfits: create, duplicate name",
+    "method": "POST",
+    "path": "/api/outfits",
+    "as": "A",
+    "request": {
+      "name": "smoke OUTFIT",
+      "measurements": {
+        "heightCm": 180,
+        "chestCm": 100,
+        "waistCm": 86,
+        "hipCm": 98
+      },
+      "items": [
+        {
+          "slot": "jacket",
+          "productSlug": "agv-horizon-leather-jacket",
+          "colorName": "Navy",
+          "size": "M"
+        },
+        {
+          "slot": "pants",
+          "productSlug": "agv-apex-riding-trouser",
+          "colorName": "Black/Red",
+          "size": "M"
+        },
+        {
+          "slot": "boots",
+          "productSlug": "tcx-nomad-touring-boot",
+          "colorName": "Grey",
+          "size": "43"
+        }
+      ]
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 409,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "CONFLICT",
+        "message": "You already have an outfit with this name.",
+        "fields": {
+          "name": "Name already used."
+        }
+      },
+      "requestId": "ac5625e2-9b47-43e2-a74d-33493724792f"
+    }
+  },
+  {
+    "step": 31,
+    "name": "Outfits: list",
+    "method": "GET",
+    "path": "/api/outfits",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "outfits": [
+        {
+          "id": "09643184-9ad5-46c3-99da-171f45719b6f",
+          "name": "Smoke outfit",
+          "measurements": {
+            "heightCm": 180,
+            "chestCm": 100,
+            "waistCm": 86,
+            "hipCm": 98
+          },
+          "scores": {
+            "fit": 100,
+            "look": 83,
+            "overall": 93,
+            "grade": "A"
+          },
+          "items": [
+            {
+              "slot": "jacket",
+              "productSlug": "agv-horizon-leather-jacket",
+              "colorName": "Navy",
+              "size": "M"
+            },
+            {
+              "slot": "pants",
+              "productSlug": "agv-apex-riding-trouser",
+              "colorName": "Black/Red",
+              "size": "M"
+            },
+            {
+              "slot": "boots",
+              "productSlug": "tcx-nomad-touring-boot",
+              "colorName": "Grey",
+              "size": "43"
+            }
+          ],
+          "createdAt": "2026-12-11T19:34:31.622Z",
+          "updatedAt": "2026-12-11T19:34:31.622Z"
+        }
+      ]
+    }
+  },
+  {
+    "step": 32,
+    "name": "Outfits: get one",
+    "method": "GET",
+    "path": "/api/outfits/09643184-9ad5-46c3-99da-171f45719b6f",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "outfit": {
+        "id": "09643184-9ad5-46c3-99da-171f45719b6f",
+        "name": "Smoke outfit",
+        "measurements": {
+          "heightCm": 180,
+          "chestCm": 100,
+          "waistCm": 86,
+          "hipCm": 98
+        },
+        "scores": {
+          "fit": 100,
+          "look": 83,
+          "overall": 93,
+          "grade": "A"
+        },
+        "items": [
+          {
+            "slot": "jacket",
+            "productSlug": "agv-horizon-leather-jacket",
+            "colorName": "Navy",
+            "size": "M"
+          },
+          {
+            "slot": "pants",
+            "productSlug": "agv-apex-riding-trouser",
+            "colorName": "Black/Red",
+            "size": "M"
+          },
+          {
+            "slot": "boots",
+            "productSlug": "tcx-nomad-touring-boot",
+            "colorName": "Grey",
+            "size": "43"
+          }
+        ],
+        "createdAt": "2026-12-11T19:34:31.622Z",
+        "updatedAt": "2026-12-11T19:34:31.622Z"
+      }
+    }
+  },
+  {
+    "step": 33,
+    "name": "Outfits: update colour + size",
+    "method": "PATCH",
+    "path": "/api/outfits/09643184-9ad5-46c3-99da-171f45719b6f",
+    "as": "A",
+    "request": {
+      "items": [
+        {
+          "slot": "jacket",
+          "productSlug": "agv-horizon-leather-jacket",
+          "colorName": "Black",
+          "size": "S"
+        },
+        {
+          "slot": "pants",
+          "productSlug": "agv-apex-riding-trouser",
+          "colorName": "Black/Red",
+          "size": "M"
+        },
+        {
+          "slot": "boots",
+          "productSlug": "tcx-nomad-touring-boot",
+          "colorName": "Grey",
+          "size": "43"
+        }
+      ]
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "outfit": {
+        "id": "09643184-9ad5-46c3-99da-171f45719b6f",
+        "name": "Smoke outfit",
+        "measurements": {
+          "heightCm": 180,
+          "chestCm": 100,
+          "waistCm": 86,
+          "hipCm": 98
+        },
+        "scores": {
+          "fit": 91,
+          "look": 83,
+          "overall": 88,
+          "grade": "A"
+        },
+        "items": [
+          {
+            "slot": "jacket",
+            "productSlug": "agv-horizon-leather-jacket",
+            "colorName": "Black",
+            "size": "S"
+          },
+          {
+            "slot": "pants",
+            "productSlug": "agv-apex-riding-trouser",
+            "colorName": "Black/Red",
+            "size": "M"
+          },
+          {
+            "slot": "boots",
+            "productSlug": "tcx-nomad-touring-boot",
+            "colorName": "Grey",
+            "size": "43"
+          }
+        ],
+        "createdAt": "2026-12-11T19:34:31.622Z",
+        "updatedAt": "2026-12-11T19:34:31.730Z"
+      }
+    }
+  },
+  {
+    "step": 34,
+    "name": "Outfits: get unknown id",
+    "method": "GET",
+    "path": "/api/outfits/1a22858b-ae44-4448-ab77-67fa826fa364",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Outfit not found."
+      },
+      "requestId": "e0718850-a925-4d91-af2f-31251cea711d"
+    }
+  },
+  {
+    "step": 35,
+    "name": "Outfits: get malformed id",
+    "method": "GET",
+    "path": "/api/outfits/not-a-uuid",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Outfit not found."
+      },
+      "requestId": "4c2a5149-720f-4ccd-ab27-94c774a4c1cf"
+    }
+  },
+  {
+    "step": 36,
+    "name": "Cart: read (empty)",
+    "method": "GET",
+    "path": "/api/cart",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "items": [],
+      "subtotal": 0,
+      "currency": "EGP",
+      "itemCount": 0
+    }
+  },
+  {
+    "step": 37,
+    "name": "Cart: add a line",
+    "method": "POST",
+    "path": "/api/cart/items",
+    "as": "A",
+    "request": {
+      "productSlug": "agv-horizon-leather-jacket",
+      "color": "Navy",
+      "size": "M",
+      "quantity": 2
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 201,
+    "setCookie": [],
+    "response": {
+      "item": {
+        "id": "ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+        "productSlug": "agv-horizon-leather-jacket",
+        "name": "AGV Meridian Leather jacket",
+        "image": "/products/apparel/agv-horizon-leather-jacket-006.webp",
+        "color": "Navy",
+        "size": "M",
+        "quantity": 2,
+        "unitPrice": 30750,
+        "lineTotal": 61500,
+        "available": true
+      },
+      "created": true,
+      "cart": {
+        "items": [
+          {
+            "id": "ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+            "productSlug": "agv-horizon-leather-jacket",
+            "name": "AGV Meridian Leather jacket",
+            "image": "/products/apparel/agv-horizon-leather-jacket-006.webp",
+            "color": "Navy",
+            "size": "M",
+            "quantity": 2,
+            "unitPrice": 30750,
+            "lineTotal": 61500,
+            "available": true
+          }
+        ],
+        "subtotal": 61500,
+        "currency": "EGP",
+        "itemCount": 2
+      }
+    }
+  },
+  {
+    "step": 38,
+    "name": "Cart: add same variant -> quantity up",
+    "method": "POST",
+    "path": "/api/cart/items",
+    "as": "A",
+    "request": {
+      "productSlug": "agv-horizon-leather-jacket",
+      "color": "Navy",
+      "size": "M"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "item": {
+        "id": "ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+        "productSlug": "agv-horizon-leather-jacket",
+        "name": "AGV Meridian Leather jacket",
+        "image": "/products/apparel/agv-horizon-leather-jacket-006.webp",
+        "color": "Navy",
+        "size": "M",
+        "quantity": 3,
+        "unitPrice": 30750,
+        "lineTotal": 92250,
+        "available": true
+      },
+      "created": false,
+      "cart": {
+        "items": [
+          {
+            "id": "ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+            "productSlug": "agv-horizon-leather-jacket",
+            "name": "AGV Meridian Leather jacket",
+            "image": "/products/apparel/agv-horizon-leather-jacket-006.webp",
+            "color": "Navy",
+            "size": "M",
+            "quantity": 3,
+            "unitPrice": 30750,
+            "lineTotal": 92250,
+            "available": true
+          }
+        ],
+        "subtotal": 92250,
+        "currency": "EGP",
+        "itemCount": 3
+      }
+    }
+  },
+  {
+    "step": 39,
+    "name": "Cart: add, negative quantity",
+    "method": "POST",
+    "path": "/api/cart/items",
+    "as": "A",
+    "request": {
+      "productSlug": "agv-horizon-leather-jacket",
+      "color": "Navy",
+      "size": "M",
+      "quantity": -1
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some fields are invalid.",
+        "fields": {
+          "quantity": "Quantity must be at least 1."
+        }
+      },
+      "requestId": "881903b5-87a6-4085-bf59-4ff8614a5feb"
+    }
+  },
+  {
+    "step": 40,
+    "name": "Cart: add, unknown product",
+    "method": "POST",
+    "path": "/api/cart/items",
+    "as": "A",
+    "request": {
+      "productSlug": "no-such-product",
+      "color": "Black",
+      "size": "M"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some fields are invalid.",
+        "fields": {
+          "productSlug": "This product is not in the shop catalog."
+        }
+      },
+      "requestId": "968bce3b-45d9-48f1-a9f4-e9e20c541a73"
+    }
+  },
+  {
+    "step": 41,
+    "name": "Cart: add, colour not sold",
+    "method": "POST",
+    "path": "/api/cart/items",
+    "as": "A",
+    "request": {
+      "productSlug": "agv-horizon-leather-jacket",
+      "color": "Hot Pink",
+      "size": "M"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some fields are invalid.",
+        "fields": {
+          "color": "\"AGV Meridian Leather jacket\" does not come in \"Hot Pink\" (available: Navy, Black)."
+        }
+      },
+      "requestId": "bf541a44-7434-4985-b7b5-a065dc6d823a"
+    }
+  },
+  {
+    "step": 42,
+    "name": "Cart: add, size not stocked",
+    "method": "POST",
+    "path": "/api/cart/items",
+    "as": "A",
+    "request": {
+      "productSlug": "agv-horizon-leather-jacket",
+      "color": "Navy",
+      "size": "XXL"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some fields are invalid.",
+        "fields": {
+          "size": "\"AGV Meridian Leather jacket\" is not stocked in size \"XXL\" (available: XS, S, M, L)."
+        }
+      },
+      "requestId": "c668c6a4-e09b-4e4e-b3b9-851eb9914cb2"
+    }
+  },
+  {
+    "step": 43,
+    "name": "Cart: add, client-supplied price",
+    "method": "POST",
+    "path": "/api/cart/items",
+    "as": "A",
+    "request": {
+      "productSlug": "agv-horizon-leather-jacket",
+      "color": "Navy",
+      "size": "M",
+      "unitPrice": 1
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some fields are invalid.",
+        "fields": {
+          "_": "Unrecognized key: \"unitPrice\""
+        }
+      },
+      "requestId": "d043acba-13d6-4082-bc30-34458bc9b6e6"
+    }
+  },
+  {
+    "step": 44,
+    "name": "Cart: update quantity",
+    "method": "PATCH",
+    "path": "/api/cart/items/ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+    "as": "A",
+    "request": {
+      "quantity": 4
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "item": {
+        "id": "ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+        "productSlug": "agv-horizon-leather-jacket",
+        "name": "AGV Meridian Leather jacket",
+        "image": "/products/apparel/agv-horizon-leather-jacket-006.webp",
+        "color": "Navy",
+        "size": "M",
+        "quantity": 4,
+        "unitPrice": 30750,
+        "lineTotal": 123000,
+        "available": true
+      },
+      "merged": false,
+      "cart": {
+        "items": [
+          {
+            "id": "ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+            "productSlug": "agv-horizon-leather-jacket",
+            "name": "AGV Meridian Leather jacket",
+            "image": "/products/apparel/agv-horizon-leather-jacket-006.webp",
+            "color": "Navy",
+            "size": "M",
+            "quantity": 4,
+            "unitPrice": 30750,
+            "lineTotal": 123000,
+            "available": true
+          }
+        ],
+        "subtotal": 123000,
+        "currency": "EGP",
+        "itemCount": 4
+      }
+    }
+  },
+  {
+    "step": 45,
+    "name": "Cart: update, quantity 0",
+    "method": "PATCH",
+    "path": "/api/cart/items/ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+    "as": "A",
+    "request": {
+      "quantity": 0
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some fields are invalid.",
+        "fields": {
+          "quantity": "Quantity must be at least 1."
+        }
+      },
+      "requestId": "ac461132-1341-40f5-a8a4-0922fcd21b2a"
+    }
+  },
+  {
+    "step": 46,
+    "name": "Cart: update, malformed id",
+    "method": "PATCH",
+    "path": "/api/cart/items/not-a-uuid",
+    "as": "A",
+    "request": {
+      "quantity": 1
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "That is not a valid cart line id.",
+        "fields": {
+          "id": "Must be a cart line id (UUID)."
+        }
+      },
+      "requestId": "692ca0d2-9701-455f-93bc-b761b785f40a"
+    }
+  },
+  {
+    "step": 47,
+    "name": "Cart: add saved outfit",
+    "method": "POST",
+    "path": "/api/cart/outfit",
+    "as": "A",
+    "request": {
+      "outfitId": "09643184-9ad5-46c3-99da-171f45719b6f"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "added": [
+        {
+          "productSlug": "agv-horizon-leather-jacket",
+          "color": "Black",
+          "size": "S"
+        },
+        {
+          "productSlug": "agv-apex-riding-trouser",
+          "color": "Black/Red",
+          "size": "M"
+        },
+        {
+          "productSlug": "tcx-nomad-touring-boot",
+          "color": "Grey",
+          "size": "43"
+        }
+      ],
+      "skipped": [],
+      "cart": {
+        "items": [
+          {
+            "id": "ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+            "productSlug": "agv-horizon-leather-jacket",
+            "name": "AGV Meridian Leather jacket",
+            "image": "/products/apparel/agv-horizon-leather-jacket-006.webp",
+            "color": "Navy",
+            "size": "M",
+            "quantity": 4,
+            "unitPrice": 30750,
+            "lineTotal": 123000,
+            "available": true
+          },
+          {
+            "id": "01482f62-e288-43ef-8bf3-59da3818ca7c",
+            "productSlug": "tcx-nomad-touring-boot",
+            "name": "TCX Longmile Touring boot",
+            "image": "/products/footwear/tcx-nomad-touring-boot-123.webp",
+            "color": "Grey",
+            "size": "43",
+            "quantity": 1,
+            "unitPrice": 26499,
+            "lineTotal": 26499,
+            "available": true
+          },
+          {
+            "id": "06f7dcfd-38b0-469b-90b9-fa0f43bdbf68",
+            "productSlug": "agv-horizon-leather-jacket",
+            "name": "AGV Meridian Leather jacket",
+            "image": "/products/apparel/agv-horizon-leather-jacket-006.webp",
+            "color": "Black",
+            "size": "S",
+            "quantity": 1,
+            "unitPrice": 30750,
+            "lineTotal": 30750,
+            "available": true
+          },
+          {
+            "id": "44140398-59e6-4724-93e0-669e28c3f4af",
+            "productSlug": "agv-apex-riding-trouser",
+            "name": "AGV Streetmark Riding trouser",
+            "image": "/products/apparel/agv-apex-riding-trouser-031.webp",
+            "color": "Black/Red",
+            "size": "M",
+            "quantity": 1,
+            "unitPrice": 15750,
+            "lineTotal": 15750,
+            "available": true
+          }
+        ],
+        "subtotal": 195999,
+        "currency": "EGP",
+        "itemCount": 7
+      }
+    }
+  },
+  {
+    "step": 48,
+    "name": "Cart: add outfit, one invalid piece",
+    "method": "POST",
+    "path": "/api/cart/outfit",
+    "as": "A",
+    "request": {
+      "items": [
+        {
+          "productSlug": "agv-horizon-leather-jacket",
+          "color": "Navy",
+          "size": "XS"
+        },
+        {
+          "productSlug": "agv-apex-riding-trouser",
+          "color": "Black/Red",
+          "size": "XXXL"
+        }
+      ]
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Some outfit items are invalid. Nothing was added.",
+        "fields": {
+          "items.1.size": "\"AGV Streetmark Riding trouser\" is not stocked in size \"XXXL\" (available: XS, S, M, L, XL)."
+        }
+      },
+      "requestId": "88b84061-274d-4668-add1-726f4ad89dad"
+    }
+  },
+  {
+    "step": 49,
+    "name": "Cart: add outfit, neither items nor id",
+    "method": "POST",
+    "path": "/api/cart/outfit",
+    "as": "A",
+    "request": {},
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 400,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Send either \"items\" or \"outfitId\" (exactly one)."
+      },
+      "requestId": "2680c1e0-91f3-4401-9c2d-4f1b4ce2c744"
+    }
+  },
+  {
+    "step": 50,
+    "name": "Cart: read (server totals)",
+    "method": "GET",
+    "path": "/api/cart",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "items": [
+        {
+          "id": "ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+          "productSlug": "agv-horizon-leather-jacket",
+          "name": "AGV Meridian Leather jacket",
+          "image": "/products/apparel/agv-horizon-leather-jacket-006.webp",
+          "color": "Navy",
+          "size": "M",
+          "quantity": 4,
+          "unitPrice": 30750,
+          "lineTotal": 123000,
+          "available": true
+        },
+        {
+          "id": "01482f62-e288-43ef-8bf3-59da3818ca7c",
+          "productSlug": "tcx-nomad-touring-boot",
+          "name": "TCX Longmile Touring boot",
+          "image": "/products/footwear/tcx-nomad-touring-boot-123.webp",
+          "color": "Grey",
+          "size": "43",
+          "quantity": 1,
+          "unitPrice": 26499,
+          "lineTotal": 26499,
+          "available": true
+        },
+        {
+          "id": "06f7dcfd-38b0-469b-90b9-fa0f43bdbf68",
+          "productSlug": "agv-horizon-leather-jacket",
+          "name": "AGV Meridian Leather jacket",
+          "image": "/products/apparel/agv-horizon-leather-jacket-006.webp",
+          "color": "Black",
+          "size": "S",
+          "quantity": 1,
+          "unitPrice": 30750,
+          "lineTotal": 30750,
+          "available": true
+        },
+        {
+          "id": "44140398-59e6-4724-93e0-669e28c3f4af",
+          "productSlug": "agv-apex-riding-trouser",
+          "name": "AGV Streetmark Riding trouser",
+          "image": "/products/apparel/agv-apex-riding-trouser-031.webp",
+          "color": "Black/Red",
+          "size": "M",
+          "quantity": 1,
+          "unitPrice": 15750,
+          "lineTotal": 15750,
+          "available": true
+        }
+      ],
+      "subtotal": 195999,
+      "currency": "EGP",
+      "itemCount": 7
+    }
+  },
+  {
+    "step": 51,
+    "name": "Register user B",
+    "method": "POST",
+    "path": "/api/auth/register",
+    "as": "B",
+    "request": {
+      "name": "Smoke Rider B",
+      "email": "smoke-55250af6-b@example.test",
+      "password": "<redacted>"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 201,
+    "setCookie": [
+      "bg_session=<redacted>; Max-Age=7200; Path=/; Expires=Fri, 11 Dec 2026 21:34:32 GMT; HttpOnly; SameSite=Lax"
+    ],
+    "response": {
+      "user": {
+        "id": "806d7a2c-ed34-43aa-b630-67645de6ebad",
+        "email": "smoke-55250af6-b@example.test",
+        "name": "Smoke Rider B",
+        "createdAt": "2026-12-11T19:34:32.263Z"
+      }
+    }
+  },
+  {
+    "step": 52,
+    "name": "B reads A's outfit -> 404",
+    "method": "GET",
+    "path": "/api/outfits/09643184-9ad5-46c3-99da-171f45719b6f",
+    "as": "B",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Outfit not found."
+      },
+      "requestId": "08752f65-3aa6-4ac3-92fd-b8773a7a6d47"
+    }
+  },
+  {
+    "step": 53,
+    "name": "B renames A's outfit -> 404",
+    "method": "PATCH",
+    "path": "/api/outfits/09643184-9ad5-46c3-99da-171f45719b6f",
+    "as": "B",
+    "request": {
+      "name": "Not mine"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Outfit not found."
+      },
+      "requestId": "c6b01568-3685-4c4b-872d-333cc2576555"
+    }
+  },
+  {
+    "step": 54,
+    "name": "B deletes A's outfit -> 404",
+    "method": "DELETE",
+    "path": "/api/outfits/09643184-9ad5-46c3-99da-171f45719b6f",
+    "as": "B",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Outfit not found."
+      },
+      "requestId": "20148b88-f1f4-4bb6-9f37-53662773d8eb"
+    }
+  },
+  {
+    "step": 55,
+    "name": "B reads A's motorcycle -> 404",
+    "method": "GET",
+    "path": "/api/motorcycles/86e16e1c-e9dd-4121-bd86-fc4aa9fa1f78",
+    "as": "B",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Motorcycle not found."
+      },
+      "requestId": "eb9e0205-abe6-40ef-a586-b730c3fe7468"
+    }
+  },
+  {
+    "step": 56,
+    "name": "B deletes A's motorcycle -> 404",
+    "method": "DELETE",
+    "path": "/api/motorcycles/86e16e1c-e9dd-4121-bd86-fc4aa9fa1f78",
+    "as": "B",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Motorcycle not found."
+      },
+      "requestId": "92927cc7-a2a0-4bcf-af8b-5ba855709024"
+    }
+  },
+  {
+    "step": 57,
+    "name": "B changes A's cart line -> 404",
+    "method": "PATCH",
+    "path": "/api/cart/items/ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+    "as": "B",
+    "request": {
+      "quantity": 1
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Cart line not found."
+      },
+      "requestId": "10fbc83e-a30e-4ebf-b439-8a396754d4af"
+    }
+  },
+  {
+    "step": 58,
+    "name": "B deletes A's cart line -> 404",
+    "method": "DELETE",
+    "path": "/api/cart/items/ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+    "as": "B",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Cart line not found."
+      },
+      "requestId": "ed9565c5-c79b-4214-8c9d-11a839c73ebb"
+    }
+  },
+  {
+    "step": 59,
+    "name": "B adds A's outfit to cart -> 404",
+    "method": "POST",
+    "path": "/api/cart/outfit",
+    "as": "B",
+    "request": {
+      "outfitId": "09643184-9ad5-46c3-99da-171f45719b6f"
+    },
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Outfit not found."
+      },
+      "requestId": "c18ad7c7-1a38-4e96-8ae9-56bb1ec4e651"
+    }
+  },
+  {
+    "step": 60,
+    "name": "B's own cart is empty",
+    "method": "GET",
+    "path": "/api/cart",
+    "as": "B",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "items": [],
+      "subtotal": 0,
+      "currency": "EGP",
+      "itemCount": 0
+    }
+  },
+  {
+    "step": 61,
+    "name": "Logout user B",
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "as": "B",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of B",
+    "status": 204,
+    "setCookie": [
+      "bg_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Lax"
+    ],
+    "response": null
+  },
+  {
+    "step": 62,
+    "name": "A's outfit unchanged after B's attempts",
+    "method": "GET",
+    "path": "/api/outfits/09643184-9ad5-46c3-99da-171f45719b6f",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "outfit": {
+        "id": "09643184-9ad5-46c3-99da-171f45719b6f",
+        "name": "Smoke outfit",
+        "measurements": {
+          "heightCm": 180,
+          "chestCm": 100,
+          "waistCm": 86,
+          "hipCm": 98
+        },
+        "scores": {
+          "fit": 91,
+          "look": 83,
+          "overall": 88,
+          "grade": "A"
+        },
+        "items": [
+          {
+            "slot": "jacket",
+            "productSlug": "agv-horizon-leather-jacket",
+            "colorName": "Black",
+            "size": "S"
+          },
+          {
+            "slot": "pants",
+            "productSlug": "agv-apex-riding-trouser",
+            "colorName": "Black/Red",
+            "size": "M"
+          },
+          {
+            "slot": "boots",
+            "productSlug": "tcx-nomad-touring-boot",
+            "colorName": "Grey",
+            "size": "43"
+          }
+        ],
+        "createdAt": "2026-12-11T19:34:31.622Z",
+        "updatedAt": "2026-12-11T19:34:31.730Z"
+      }
+    }
+  },
+  {
+    "step": 63,
+    "name": "Cart: delete a line",
+    "method": "DELETE",
+    "path": "/api/cart/items/ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 204,
+    "setCookie": [],
+    "response": null
+  },
+  {
+    "step": 64,
+    "name": "Cart: delete same line again",
+    "method": "DELETE",
+    "path": "/api/cart/items/ad74bfef-2b80-4331-97f3-6b3b56c8b71b",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Cart line not found."
+      },
+      "requestId": "962599b8-3089-4e92-878e-b5ecf7d5416e"
+    }
+  },
+  {
+    "step": 65,
+    "name": "Outfits: delete",
+    "method": "DELETE",
+    "path": "/api/outfits/09643184-9ad5-46c3-99da-171f45719b6f",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 204,
+    "setCookie": [],
+    "response": null
+  },
+  {
+    "step": 66,
+    "name": "Outfits: delete again",
+    "method": "DELETE",
+    "path": "/api/outfits/09643184-9ad5-46c3-99da-171f45719b6f",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Outfit not found."
+      },
+      "requestId": "cd1bccb3-0f06-4ef8-8a6e-d4def71c9101"
+    }
+  },
+  {
+    "step": 67,
+    "name": "Motorcycles: delete",
+    "method": "DELETE",
+    "path": "/api/motorcycles/86e16e1c-e9dd-4121-bd86-fc4aa9fa1f78",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 204,
+    "setCookie": [],
+    "response": null
+  },
+  {
+    "step": 68,
+    "name": "Motorcycles: delete again",
+    "method": "DELETE",
+    "path": "/api/motorcycles/86e16e1c-e9dd-4121-bd86-fc4aa9fa1f78",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 404,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Motorcycle not found."
+      },
+      "requestId": "6cf0843f-987f-4e9f-aadb-eab0ff319b42"
+    }
+  },
+  {
+    "step": 69,
+    "name": "Cart: clear",
+    "method": "DELETE",
+    "path": "/api/cart",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 204,
+    "setCookie": [],
+    "response": null
+  },
+  {
+    "step": 70,
+    "name": "Cart: read (empty again)",
+    "method": "GET",
+    "path": "/api/cart",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 200,
+    "setCookie": [],
+    "response": {
+      "items": [],
+      "subtotal": 0,
+      "currency": "EGP",
+      "itemCount": 0
+    }
+  },
+  {
+    "step": 71,
+    "name": "Logout user A",
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "as": "A",
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "session of A",
+    "status": 204,
+    "setCookie": [
+      "bg_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Lax"
+    ],
+    "response": null
+  },
+  {
+    "step": 72,
+    "name": "UNAUTHORIZED: old cookie after logout",
+    "method": "GET",
+    "path": "/api/cart",
+    "as": null,
+    "request": null,
+    "extraHeaders": null,
+    "sentCookie": "bg_session=<redacted>",
+    "status": 401,
+    "setCookie": [],
+    "response": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Your session has ended. Please sign in again."
+      },
+      "requestId": "1bd13b19-310a-44cb-8cdc-bac126e81361"
+    }
+  }
+]

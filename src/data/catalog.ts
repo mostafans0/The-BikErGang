@@ -3,6 +3,7 @@
 // bundled so the frontend runs without a backend (Milestone 1 allows clearly
 // labelled local data). Server integration is a Milestone 2 concern.
 import raw from './products.json'
+import { isCurated } from './curated'
 
 export type Product = {
   slug: string
@@ -32,10 +33,25 @@ export type Product = {
   newArrival: boolean
 }
 
-export const products: Product[] = raw as Product[]
+/** Every product in the snapshot, including ones the shop no longer lists. */
+export const allProducts: Product[] = raw as Product[]
 
+/** Can the avatar wear it in the Virtual Fitting Room? (helmets, apparel,
+ *  gloves, footwear, protection). Mirrors the categories `slotForProduct` in
+ *  features/fitting-room/catalog.ts maps to a slot; kept here (not imported) to
+ *  avoid an import cycle, since that module imports this one. */
+export function isWearable(p: Pick<Product, 'category'>): boolean {
+  return /helmet|glove|foot|boot|shoe|protection|armou?r|apparel|jacket|suit/i.test(p.category)
+}
+
+/** The shop catalogue: ONLY products that are good and rendered in the fitting
+ *  room (see curated.ts). Everything else stays in allProducts (not deleted). */
+export const products: Product[] = allProducts.filter(isCurated)
+
+/** Looks in ALL products, so a cart or saved outfit that already holds a now
+ *  hidden item still resolves instead of breaking. */
 export function getProduct(slug: string): Product | undefined {
-  return products.find((p) => p.slug === slug)
+  return allProducts.find((p) => p.slug === slug)
 }
 
 const uniqueSorted = (values: string[]): string[] =>

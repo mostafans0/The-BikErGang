@@ -1,0 +1,66 @@
+# Postman collection executed 2026-12-11T19:46Z against http://localhost:4000
+# Executor: docs/milestone-2/postman/run-collection.mjs (a minimal pm-shim, NOT the Postman app or newman).
+# Folder 6 (seeded demo accounts) skipped: it needs the real demoPassword, which was not used.
+$ node run-collection.mjs BikErGang.postman_collection.json BikErGang.postman_environment.json "6."
+PASS  200  0. Health
+PASS  401  0. Reset: sign out any previous session
+PASS  401  0. UNAUTHORIZED: read cart with no cookie → 401
+PASS  401  0. UNAUTHORIZED: list outfits with no cookie → 401
+PASS  200  0. Who am I (signed out) → user null
+PASS  400  1. Register — INVALID input → 400
+PASS  201  1. Register user B (second account)
+PASS  204  1. Logout user B
+PASS  201  1. Register user A
+PASS  409  1. Register A again → 409
+PASS  401  1. Login A — wrong password → 401
+PASS  200  1. Login A
+PASS  200  1. Who am I (A)
+PASS  201  2. Motorcycles: create → 201
+PASS  200  2. Motorcycles: list
+PASS  200  2. Motorcycles: get one
+PASS  200  2. Motorcycles: update
+PASS  201  2. Outfits: create (server computes scores) → 201
+PASS  200  2. Outfits: list
+PASS  200  2. Outfits: get one
+PASS  200  2. Outfits: edit colour + size (re-scored)
+PASS  201  2. Cart: add a line → 201
+PASS  200  2. Cart: add same variant → 200, quantity 3
+PASS  200  2. Cart: change quantity
+PASS  200  2. Cart: add saved outfit (one transaction)
+PASS  200  2. Cart: read (server totals)
+PASS  400  3. Cart: NEGATIVE quantity → 400
+PASS  400  3. Cart: UNKNOWN product → 400
+PASS  400  3. Cart: INVALID colour → 400
+PASS  400  3. Cart: INVALID size → 400
+PASS  400  3. Cart: client-supplied price → 400
+PASS  400  3. Cart: quantity 0 on update → 400
+PASS  400  3. Cart: add outfit with one invalid piece → 400, nothing added
+PASS  400  3. Outfits: EMPTY name → 400
+PASS  400  3. Outfits: INVALID colour → 400
+PASS  400  3. Outfits: INVALID size → 400
+PASS  400  3. Outfits: UNKNOWN product → 400
+PASS  400  3. Outfits: client-supplied scores → 400
+PASS  400  3. Motorcycles: invalid data → 400
+PASS  409  3. Motorcycles: duplicate → 409
+PASS  200  4. Login user B
+PASS  404  4. B reads A's outfit → 404
+PASS  404  4. B renames A's outfit → 404
+PASS  404  4. B changes A's cart line → 404
+PASS  404  4. B deletes A's cart line → 404
+PASS  404  4. B reads A's motorcycle → 404
+PASS  404  4. B adds A's saved outfit to cart → 404
+PASS  204  4. Logout user B
+PASS  200  5. Login A
+PASS  200  5. A's outfit is unchanged
+PASS  204  5. Cart: delete line → 204
+PASS  404  5. Cart: delete same line again → 404
+PASS  204  5. Cart: clear → 204
+PASS  204  5. Outfits: delete → 204
+PASS  404  5. Outfits: delete again → 404
+PASS  204  5. Motorcycles: delete → 204
+PASS  404  5. Motorcycles: delete again → 404
+PASS  204  5. Logout A → 204 (revokes the token)
+PASS  401  5. UNAUTHORIZED after logout → 401
+-- skipped folder: 6. Optional — seeded demo accounts (set demoPassword first)
+
+59 requests passed all their tests, 0 failed

@@ -1,0 +1,14 @@
+{
+  "_doc": "Curated fitting room (owner's direction 2026-12-11: quality over quantity). A product appears in the fitting room only if it has its own validated 3D model (helmet / jacket / trousers / boots) and is not excluded here. Excluded products stay in the shop and in the data. Tiers: production | minor-refinement | substantial-refinement.",
+  "excluded": {
+    "randg-circuit-open-face-helmet": "visor shows a bright white slab (photographed reflection projected onto the visor)",
+    "rukka-vector-adventure-helmet": "visor shows a bright white slab (photographed reflection projected onto the visor)"
+  },
+  "tiers": {
+    "gloves": "substantial-refinement: all gloves still use ONE generic glove model (recoloured); kept only so complete outfits can be shown, pending the glove pipeline",
+    "trousers": "minor-refinement: rear surfaces are the generator's guess (front-only photos)",
+    "boots": "minor-refinement: right boot is the mirrored left",
+    "helmets": "minor-refinement: visor is fused into the shell mesh (no separate transparent visor)",
+    "jackets": "minor-refinement: rear surfaces are the generator's guess (front-only photos)"
+  }
+}

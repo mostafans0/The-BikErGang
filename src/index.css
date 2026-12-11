@@ -142,3 +142,9 @@
     transition: none !important;
   }
 }
+
+/* Fitting-room coach marks: the element the current tip is about. */
+[data-coach='on'] {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}

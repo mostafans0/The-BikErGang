@@ -15,13 +15,13 @@ import {
   type FitVerdict,
 } from './types'
 
-// Core slots that make a "complete" riding outfit.
-const CORE_SLOTS: Slot[] = ['helmet', 'jacket', 'gloves', 'pants', 'boots']
+// Core slots that make a "complete" riding outfit (helmets excluded from the sim).
+const CORE_SLOTS: Slot[] = ['jacket', 'gloves', 'pants', 'boots']
 
 const SLOT_LABEL: Record<Slot, string> = {
   helmet: 'Helmet',
   jacket: 'Jacket',
-  back: 'Back protector',
+  back: 'Protection',
   gloves: 'Gloves',
   pants: 'Trousers',
   boots: 'Boots',
@@ -78,11 +78,14 @@ function verdictFor(delta: number): FitVerdict {
 
 function pieceNote(slot: Slot, delta: number): string {
   const label = SLOT_LABEL[slot]
-  if (delta === 0) return `${label} sits true to size.`
+  // "Gloves are", "Jacket is": agree the verb with plural items.
+  const plural = slot === 'gloves' || slot === 'pants' || slot === 'boots'
+  const is = plural ? 'are' : 'is'
+  if (delta === 0) return `${label} ${is} in your estimated size.`
   if (delta === -1) return `${label} will feel snug — consider one size up.`
-  if (delta <= -2) return `${label} is too small — size up.`
-  if (delta === 1) return `${label} is a touch roomy — fine for layering.`
-  return `${label} is oversized — size down for a cleaner line.`
+  if (delta <= -2) return `${label} ${is} too small — size up.`
+  if (delta === 1) return `${label} ${is} a touch roomy — fine for layering.`
+  return `${label} ${is} oversized — size down for a cleaner line.`
 }
 
 // Fit quality per piece: perfect at delta 0, falling off with each step.
@@ -117,7 +120,7 @@ function hexToHue(hex: string): { h: number; s: number; l: number } {
 }
 
 // 0..1 — how coherent the worn colours are.
-function paletteHarmony(colors: string[]): { score: number; note: string } {
+export function paletteHarmony(colors: string[]): { score: number; note: string } {
   if (colors.length <= 1) return { score: 1, note: 'A clean, single-tone look.' }
   const hsl = colors.map(hexToHue)
   const accents = hsl.filter((c) => c.s > 0.22 && c.l > 0.1 && c.l < 0.92)
@@ -183,13 +186,52 @@ export function assessOutfit(profile: AvatarProfile, outfit: OutfitPiece[]): Out
 
 function buildVerdictLine(overall: number, pieces: PieceFit[], missing: Slot[]): string {
   const offSize = pieces.filter((p) => p.verdict !== 'good')
-  if (overall >= 85 && missing.length === 0) return 'Dialled in — this outfit fits you and reads as one coherent look.'
+  if (overall >= 85 && missing.length === 0) return 'Dialled in — every piece is near your estimated size and the outfit reads as one coherent look.'
   if (missing.length >= 3) return 'Looking good, but it is barely an outfit yet — add a few more pieces.'
   if (offSize.length === 0 && missing.length > 0)
-    return `Everything you are wearing fits well; you are missing ${missing.map((s) => SLOT_LABEL[s].toLowerCase()).join(', ')}.`
-  if (offSize.length >= 2) return 'The look works, but the sizing is off on a couple of pieces — see the notes.'
-  if (overall >= 70) return 'Solid fit overall with one piece to tweak.'
-  return 'This needs work — the fit and the pairing can both be tightened up.'
+    return `Everything you are wearing is in your estimated size; you are missing ${missing.map((s) => SLOT_LABEL[s].toLowerCase()).join(', ')}.`
+  if (offSize.length >= 2) return 'The look works, but a couple of pieces are off your estimated size — see the notes.'
+  if (overall >= 70) return 'Solid overall, with one piece to tweak.'
+  return 'This needs work — the size estimate and the pairing can both be tightened up.'
+}
+
+// --- Product size systems ---------------------------------------------------
+// Apparel, gloves, helmets and protection are sold in letter sizes; boots are
+// sold in EU shoe sizes (39–46). The engine works on ONE scale (letters), so an
+// EU size is translated onto it. The bands follow the same height bands the
+// engine uses for frame-sized gear (sizeFromFrame): a 172–181 cm rider is an L
+// and typically wears EU 43–44.
+const EU_BANDS: [number, Size][] = [[38, 'XS'], [40, 'S'], [42, 'M'], [44, 'L'], [46, 'XL']]
+
+/** The engine size for a product size ("L" → L, "44" → L). Null if unknown. */
+export function engineSize(size: string): Size | null {
+  if ((SIZES as readonly string[]).includes(size)) return size as Size
+  if (!/^\d{2}$/.test(size)) return null
+  const eu = Number(size)
+  if (eu < 30 || eu > 55) return null
+  for (const [max, letter] of EU_BANDS) if (eu <= max) return letter
+  return 'XXL'
+}
+
+/** The product's own size closest to the engine's ideal size. */
+export function closestProductSize(ideal: Size, available: string[]): string {
+  const want = idx(ideal)
+  let best: string | null = null
+  let bestGap = Infinity
+  for (const s of available) {
+    const e = engineSize(s)
+    if (e === null) continue
+    const gap = Math.abs(idx(e) - want)
+    if (gap < bestGap) { best = s; bestGap = gap }
+  }
+  return best ?? ideal
+}
+
+/** An engine size expressed in a product's own sizes, e.g. L → "43–44" for boots. */
+export function inProductSizes(letter: Size, available: string[]): string {
+  const same = available.filter((s) => engineSize(s) === letter)
+  if (same.length === 0 || same.includes(letter)) return letter
+  return same.length === 1 ? same[0] : `${same[0]}–${same[same.length - 1]}`
 }
 
 export { SLOT_LABEL, CORE_SLOTS }

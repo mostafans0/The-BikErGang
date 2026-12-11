@@ -9,6 +9,8 @@ import Cart from '@/routes/Cart'
 import Garage from '@/routes/Garage'
 import Wishlist from '@/routes/Wishlist'
 import Contact from '@/routes/Contact'
+import Account from '@/routes/Account'
+import Outfits from '@/routes/Outfits'
 import NotFound from '@/routes/NotFound'
 
 export const router = createBrowserRouter([
@@ -24,6 +26,8 @@ export const router = createBrowserRouter([
       { path: 'garage', element: <Garage /> },
       { path: 'wishlist', element: <Wishlist /> },
       { path: 'contact', element: <Contact /> },
+      { path: 'account', element: <Account /> },
+      { path: 'outfits', element: <Outfits /> },
       { path: '*', element: <NotFound /> },
     ],
   },

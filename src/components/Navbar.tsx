@@ -1,17 +1,20 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useStore } from '@/store'
+import { useAuth } from '@/auth'
 
 const links = [
   { to: '/shop', label: 'Shop' },
   { to: '/fitting-room', label: 'Fitting Room' },
   { to: '/garage', label: 'Garage' },
+  { to: '/outfits', label: 'Outfits' },
   { to: '/wishlist', label: 'Wishlist' },
   { to: '/contact', label: 'Contact' },
 ]
 
 export function Navbar() {
   const { cartCount } = useStore()
+  const { user } = useAuth()
   const [open, setOpen] = useState(false)
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -35,6 +38,12 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            to="/account"
+            className="hidden max-w-40 truncate px-2 text-sm font-medium text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] sm:block"
+          >
+            {user ? user.name.split(' ')[0] : 'Sign in'}
+          </Link>
           <Link
             to="/cart"
             className="relative grid size-10 place-items-center text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]"
@@ -62,7 +71,7 @@ export function Navbar() {
 
       {open && (
         <nav id="mobile-nav" className="grid grid-cols-2 border-t border-[var(--color-border)] px-5 py-3 lg:hidden" aria-label="Mobile">
-          {links.map((l) => (
+          {[...links, { to: '/account', label: user ? 'Account' : 'Sign in' }].map((l) => (
             <NavLink
               key={l.to}
               to={l.to}

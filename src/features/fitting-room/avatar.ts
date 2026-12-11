@@ -46,7 +46,10 @@ export const WARDROBE: Record<Slot, SlotOption[]> = {
   ],
 }
 
-export const SLOT_ORDER: Slot[] = ['helmet', 'jacket', 'back', 'gloves', 'pants', 'boots']
+// Every wearable catalog slot, head to toe ('back' = all protection/armour).
+// 'back' (protection / armour) is NOT offered in the fitting room (owner's call,
+// 2026-12-11): Protection products stay for sale in the shop only.
+export const SLOT_ORDER: Slot[] = ['helmet', 'jacket', 'gloves', 'pants', 'boots']
 
 /** A sensible starting outfit (one core piece per slot, at the ideal size). */
 export function defaultOutfit(sizeFor: (slot: Slot) => Size): OutfitPiece[] {

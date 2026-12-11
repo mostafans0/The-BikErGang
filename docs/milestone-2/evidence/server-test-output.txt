@@ -1,0 +1,136 @@
+$ cd server && npm test
+# run: 2026-12-11T21:34:53+02:00  node v24.19.0
+
+> bikergang-api@1.0.0 test
+> tsx --test test/*.test.ts
+
+▶ health and unknown routes
+  ✔ GET /api/health reports ok (37.9746ms)
+  ✔ unknown route → 404 in the standard error shape (5.4603ms)
+✔ health and unknown routes (3063.9246ms)
+▶ authentication
+  ✔ register rejects invalid input with per-field messages (400) (21.8138ms)
+  ✔ register and login reject unknown fields (400) (30.4085ms)
+  ✔ register creates the account, signs in, and never returns the password (12.7449ms)
+  ✔ the stored password is a bcrypt hash, not the password (1.3288ms)
+  ✔ registering the same e-mail again → 409 (case-insensitive) (19.576ms)
+  ✔ wrong password and unknown e-mail give the same 401 (75.4574ms)
+  ✔ login works and /me returns the signed-in user (31.2898ms)
+✔ authentication (193.3671ms)
+▶ unauthorized access
+  ✔ protected routes refuse requests with no session (401) (58.4362ms)
+  ✔ the session check answers a signed-out visitor with 200 and no user (15.521ms)
+  ✔ a forged or tampered token is refused (2.4106ms)
+  ✔ an expired token is refused (13.2702ms)
+✔ unauthorized access (90.0361ms)
+▶ motorcycles (garage) — CRUD, validation, ownership
+  ✔ CREATE: the first bike is saved and becomes the active one (17.5503ms)
+  ✔ CREATE rejects invalid data (400) and unknown fields (13.8408ms)
+  ✔ CREATE refuses the same bike twice (409) (27.5375ms)
+  ✔ READ: list and get return the saved record (29.8467ms)
+  ✔ UPDATE changes the record, and only one bike stays active (78.306ms)
+  ✔ UPDATE rejects invalid values and an empty change (400) (31.452ms)
+  ✔ OWNERSHIP: another rider cannot see, change or delete Alice's bike (404) (61.3909ms)
+  ✔ OWNERSHIP: trying to activate someone else's bike changes nothing of your own (62.1753ms)
+  ✔ deleting the active bike makes another one active (62.601ms)
+  ✔ two simultaneous "set active" requests never leave two active bikes or a 500 (110.1367ms)
+  ✔ a malformed id is a 404, not a server error (14.492ms)
+  ✔ DELETE removes the record (46.7078ms)
+✔ motorcycles (garage) — CRUD, validation, ownership (591.3553ms)
+▶ outfits — CRUD with server-side catalog validation and scoring
+  ✔ CREATE scores the outfit on the server (9.0878ms)
+  ✔ the client cannot supply its own scores (unknown fields are rejected) (2.8396ms)
+  ✔ CREATE rejects items that do not match the catalog (400) (64.5455ms)
+  ✔ boots are stored in their real EU size and scored on the same scale (47.37ms)
+  ✔ READ returns the saved outfit with its items (31.9597ms)
+  ✔ UPDATE renames, and changing an item re-computes the score (47.5274ms)
+  ✔ two outfits cannot share a name (409) (29.0572ms)
+  ✔ OWNERSHIP: another rider cannot see, change or delete Alice's outfit (404) (63.0288ms)
+  ✔ UPDATE replaces the whole item list (update from the fitting room, change colour, remove an item) and keeps measurements (92.2542ms)
+  ✔ DUPLICATE: the same items and measurements save under a new name (46.6059ms)
+  ✔ DELETE removes the outfit and its items (31.5096ms)
+✔ outfits — CRUD with server-side catalog validation and scoring (482.7706ms)
+▶ cart — persistent, variant-aware, priced by the server
+  ✔ 401 without a session, and with a forged token, on every cart endpoint (153.9199ms)
+  ✔ READ: a new cart is empty (17.4563ms)
+  ✔ CREATE: a new variant → 201, priced from the catalog (16.4157ms)
+  ✔ CREATE: the same variant again → 200 and the quantity goes up (clamped at 99) (46.5158ms)
+  ✔ CREATE: another size of the same product is a separate line (29.3672ms)
+  ✔ the client cannot send its own price or unknown fields (400) (14.9313ms)
+  ✔ CREATE rejects bad quantities, unknown products, unsold colours and sizes, and a missing size (400) (185.21ms)
+  ✔ UPDATE: quantity → 200; bad quantities, empty body and a malformed id → 400 (141.5546ms)
+  ✔ UPDATE: changing the size to one already in the cart merges the two lines (48.8886ms)
+  ✔ OWNERSHIP: another rider cannot see, change or delete Alice's cart line (404) (61.6448ms)
+  ✔ ADD OUTFIT: every piece in one go; variants already in the cart are skipped, not increased (32.4806ms)
+  ✔ ADD OUTFIT: one invalid piece → 400 and NOTHING is written (all or nothing) (92.4517ms)
+  ✔ ADD OUTFIT from a saved outfit: only the rider's own (404 otherwise) (77.5101ms)
+  ✔ DELETE a line → 204; again → 404; DELETE /api/cart empties only my cart (106.9938ms)
+  ✔ the database enforces the rules too (quantity range, one line per variant, cascade) (65.6209ms)
+✔ cart — persistent, variant-aware, priced by the server (1107.5119ms)
+▶ errors and logging are safe
+  ✔ malformed JSON → 400 with no stack trace or internals (11.0859ms)
+  ✔ an oversized body → 413 (14.8073ms)
+  ✔ every request was logged, and no password or token was (0.4322ms)
+  ✔ an unexpected failure → generic 500: no message, stack or SQL leaks; full detail only in the server log (6.1633ms)
+  ✔ a state-changing request from another origin is refused (CSRF) (69.9224ms)
+  ✔ responses are never cacheable (they contain account data) (77.4725ms)
+  ✔ CORS allows only the configured frontend origin (31.7668ms)
+✔ errors and logging are safe (212.1012ms)
+▶ rate limiting
+  ✔ the session check is never limited (the site calls it on every page load) (572.6901ms)
+  ✔ repeated login attempts are cut off with 429 (326.4553ms)
+✔ rate limiting (902.7984ms)
+▶ sessions end properly, and data survives a restart
+  ✔ logout revokes the token: the old cookie stops working at once (32.2153ms)
+  ✔ records persist across a full server + database restart (839.6154ms)
+✔ sessions end properly, and data survives a restart (872.041ms)
+▶ AC1 — the ideal size follows the body measurement for each garment type
+  ✔ jackets size from the chest, at each band boundary (0.9678ms)
+  ✔ trousers size from the waist, at each band boundary (0.2214ms)
+  ✔ helmet, gloves and boots size from overall frame (height) (0.3487ms)
+  ✔ the same body can need different sizes for different garments (0.1516ms)
+✔ AC1 — the ideal size follows the body measurement for each garment type (3.0353ms)
+▶ AC2 — each piece gets a tight / good / loose verdict and the size to buy
+  ✔ the right size is "good"; one too small is "tight"; one too big is "loose" (0.653ms)
+  ✔ every verdict comes with advice naming the piece (0.3731ms)
+✔ AC2 — each piece gets a tight / good / loose verdict and the size to buy (1.219ms)
+▶ AC3 — the fit score falls as sizes get further from ideal
+  ✔ perfect size scores 100, and the score never rises as the error grows (0.2863ms)
+  ✔ too small and too big by the same amount score the same (0.1817ms)
+  ✔ the fit score is the average over the worn pieces (0.2608ms)
+✔ AC3 — the fit score falls as sizes get further from ideal (1.0884ms)
+▶ AC4 — the look score rewards a complete, colour-coherent outfit
+  ✔ a full four-piece outfit scores higher than a partial one, and lists what is missing (0.8315ms)
+  ✔ three competing colours score lower than one accent on neutrals (0.216ms)
+  ✔ a helmet does not count toward "complete" (it is optional in the sim) (0.1083ms)
+✔ AC4 — the look score rewards a complete, colour-coherent outfit (1.3363ms)
+▶ AC5 — overall score and grade
+  ✔ a complete, well-fitting, coherent outfit earns an A (0.12ms)
+  ✔ overall is the documented 60/40 blend of fit and look (0.1093ms)
+  ✔ grades follow the documented cut-offs (0.1278ms)
+✔ AC5 — overall score and grade (0.4705ms)
+▶ AC6 — deterministic: the same input always gives the same result
+  ✔ repeated assessments are identical, and inputs are not modified (0.6277ms)
+  ✔ the order of the pieces does not change the scores (0.0921ms)
+✔ AC6 — deterministic: the same input always gives the same result (0.8038ms)
+▶ edge cases
+  ✔ an empty outfit scores 0 for fit and lists every core piece as missing (0.1146ms)
+  ✔ extreme bodies stay inside the size range (no out-of-range size) (0.0926ms)
+  ✔ scores are always whole numbers from 0 to 100 (0.2799ms)
+  ✔ a single-colour outfit is treated as coherent, not penalised (0.0806ms)
+✔ edge cases (0.6955ms)
+▶ AC7 — real product size systems (letters, and EU sizes for boots)
+  ✔ EU boot sizes map onto the engine scale in two-size bands (1.0649ms)
+  ✔ unknown or malformed sizes are rejected, not guessed (0.1139ms)
+  ✔ the closest stocked size is chosen, in the product’s own size system (0.1548ms)
+  ✔ advice is phrased in the product’s own sizes (0.1769ms)
+✔ AC7 — real product size systems (letters, and EU sizes for boots) (1.6564ms)
+ℹ tests 87
+ℹ suites 17
+ℹ pass 87
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8592.3298
+# exit code: 0

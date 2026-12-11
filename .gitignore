@@ -42,6 +42,13 @@ lerna-debug.log*
 /BikErGang_Frontend/
 /BikErGang_Milestone1/
 
+# 3D-garment outsourcing handoff (working docs, not part of the frontend)
+/3d-garments-handoff/
+/3d-garments-brief.md
+
+# Throwaway experiments (not part of the frontend)
+/cloth-experiment.html
+
 # Editor / IDE
 .vscode/*
 !.vscode/extensions.json
@@ -66,3 +73,8 @@ desktop.ini
 # Test / coverage (if added later)
 coverage/
 .nyc_output/
+/GARMENT-REQUIREMENTS.md
+/ANIMATION-REQUIREMENTS.md
+
+# API server: embedded PostgreSQL data directories (local database files)
+server/.pgdata*/

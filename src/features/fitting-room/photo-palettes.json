@@ -1,0 +1,596 @@
+{
+ "agv-horizon-leather-jacket": {
+  "shown": "Navy",
+  "base": "#1f2534",
+  "accent": "#5a6070",
+  "accentShare": 0.103,
+  "twoTone": true,
+  "matchDE": 7.9,
+  "photoMatchesShown": true
+ },
+ "alpinestars-nomad-adventure-jacket": {
+  "shown": "Navy",
+  "base": "#292e3c",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 8.7,
+  "photoMatchesShown": true
+ },
+ "alpinestars-vector-leather-jacket": {
+  "shown": "Black/White",
+  "base": "#2b2b2a",
+  "accent": "#666666",
+  "accentShare": 0.109,
+  "twoTone": true,
+  "matchDE": 9.6,
+  "photoMatchesShown": true
+ },
+ "arai-circuit-leather-jacket": {
+  "shown": "Sand",
+  "base": "#9c886e",
+  "accent": "#5c513d",
+  "accentShare": 0.205,
+  "twoTone": true,
+  "matchDE": 19.2,
+  "photoMatchesShown": true
+ },
+ "arai-horizon-adventure-jacket": {
+  "shown": "Grey",
+  "base": "#cac9c9",
+  "accent": "#202020",
+  "accentShare": 0.241,
+  "twoTone": true,
+  "matchDE": 49.2,
+  "photoMatchesShown": false
+ },
+ "bell-vector-textile-jacket": {
+  "shown": "Black",
+  "base": "#191918",
+  "accent": "#d9d7d4",
+  "accentShare": 0.206,
+  "twoTone": true,
+  "matchDE": 3.8,
+  "photoMatchesShown": true
+ },
+ "cardo-nomad-mesh-jacket": {
+  "shown": "Black",
+  "base": "#2b2c2f",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 9.4,
+  "photoMatchesShown": true
+ },
+ "cardo-vantage-base-layer": {
+  "shown": "Olive",
+  "base": "#675b44",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 9.5,
+  "photoMatchesShown": true
+ },
+ "dainese-nomad-leather-jacket": {
+  "shown": "Black/Red",
+  "base": "#393d42",
+  "accent": "#727274",
+  "accentShare": 0.149,
+  "twoTone": true,
+  "matchDE": 16.9,
+  "photoMatchesShown": true
+ },
+ "dainese-vantage-adventure-jacket": {
+  "shown": "Olive",
+  "base": "#58533f",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 8.7,
+  "photoMatchesShown": true
+ },
+ "forma-apex-adventure-jacket": {
+  "shown": "Grey",
+  "base": "#696a6a",
+  "accent": "#2b323b",
+  "accentShare": 0.16,
+  "twoTone": true,
+  "matchDE": 13.7,
+  "photoMatchesShown": true
+ },
+ "givi-circuit-mesh-jacket": {
+  "shown": "Black/Red",
+  "base": "#313131",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 12.0,
+  "photoMatchesShown": true
+ },
+ "givi-horizon-base-layer": {
+  "shown": "Black/White",
+  "base": "#2e2d1c",
+  "accent": "#5c5b43",
+  "accentShare": 0.147,
+  "twoTone": true,
+  "matchDE": 17.4,
+  "photoMatchesShown": true
+ },
+ "held-vantage-touring-jacket": {
+  "shown": "Black",
+  "base": "#262525",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 6.9,
+  "photoMatchesShown": true
+ },
+ "held-circuit-rain-gear": {
+  "shown": "Sand",
+  "base": "#bead93",
+  "accent": "#7c6c51",
+  "accentShare": 0.176,
+  "twoTone": true,
+  "matchDE": 18.2,
+  "photoMatchesShown": true
+ },
+ "hjc-apex-textile-jacket": {
+  "shown": "Olive",
+  "base": "#5b5742",
+  "accent": "#272727",
+  "accentShare": 0.188,
+  "twoTone": true,
+  "matchDE": 7.9,
+  "photoMatchesShown": true
+ },
+ "klim-circuit-textile-jacket": {
+  "shown": "Grey",
+  "base": "#2b2b2a",
+  "accent": "#968071",
+  "accentShare": 0.136,
+  "twoTone": true,
+  "matchDE": 15.9,
+  "photoMatchesShown": true
+ },
+ "kriega-apex-rain-gear": {
+  "shown": "Black",
+  "base": "#121112",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 4.5,
+  "photoMatchesShown": true
+ },
+ "kriega-horizon-mesh-jacket": {
+  "shown": "Grey",
+  "base": "#616262",
+  "accent": "#2b2e32",
+  "accentShare": 0.206,
+  "twoTone": true,
+  "matchDE": 10.7,
+  "photoMatchesShown": true
+ },
+ "oxford-apex-mesh-jacket": {
+  "shown": "Black",
+  "base": "#0a0d0f",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 5.6,
+  "photoMatchesShown": true
+ },
+ "oxford-vector-base-layer": {
+  "shown": "Black/Red",
+  "base": "#121111",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 4.8,
+  "photoMatchesShown": true
+ },
+ "puig-vector-touring-jacket": {
+  "shown": "Black",
+  "base": "#1c2129",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 4.9,
+  "photoMatchesShown": true
+ },
+ "puig-nomad-rain-gear": {
+  "shown": "Black/Red",
+  "base": "#272628",
+  "accent": "#e73938",
+  "accentShare": 0.118,
+  "twoTone": true,
+  "matchDE": 7.0,
+  "photoMatchesShown": true
+ },
+ "quad-lock-nomad-base-layer": {
+  "shown": "Grey",
+  "base": "#7f8186",
+  "accent": "#282f38",
+  "accentShare": 0.123,
+  "twoTone": true,
+  "matchDE": 22.0,
+  "photoMatchesShown": true
+ },
+ "quad-lock-vector-mesh-jacket": {
+  "shown": "Olive",
+  "base": "#515151",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 20.2,
+  "photoMatchesShown": true
+ },
+ "randg-vantage-rain-gear": {
+  "shown": "Grey",
+  "base": "#5e5e5f",
+  "accent": "#0b0f14",
+  "accentShare": 0.203,
+  "twoTone": true,
+  "matchDE": 9.2,
+  "photoMatchesShown": true
+ },
+ "randg-nomad-touring-jacket": {
+  "shown": "Olive",
+  "base": "#4c452e",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 10.7,
+  "photoMatchesShown": true
+ },
+ "rev-it-apex-leather-jacket": {
+  "shown": "Black",
+  "base": "#3b3b3c",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 16.4,
+  "photoMatchesShown": true
+ },
+ "rev-it-vector-adventure-jacket": {
+  "shown": "Olive",
+  "base": "#6d6555",
+  "accent": "#bd9a78",
+  "accentShare": 0.181,
+  "twoTone": true,
+  "matchDE": 13.0,
+  "photoMatchesShown": true
+ },
+ "rukka-horizon-textile-jacket": {
+  "shown": "Olive",
+  "base": "#8c7f6c",
+  "accent": "#3f3929",
+  "accentShare": 0.214,
+  "twoTone": true,
+  "matchDE": 20.2,
+  "photoMatchesShown": true
+ },
+ "rukka-apex-base-layer": {
+  "shown": "Black/White",
+  "base": "#1b1b1a",
+  "accent": "#60605e",
+  "accentShare": 0.136,
+  "twoTone": true,
+  "matchDE": 4.0,
+  "photoMatchesShown": true
+ },
+ "schuberth-vantage-textile-jacket": {
+  "shown": "Black/Red",
+  "base": "#2e2d2d",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 10.4,
+  "photoMatchesShown": true
+ },
+ "scorpion-nomad-textile-jacket": {
+  "shown": "Grey",
+  "base": "#4d4b36",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 18.5,
+  "photoMatchesShown": true
+ },
+ "sena-circuit-base-layer": {
+  "shown": "Navy",
+  "base": "#232a37",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 9.0,
+  "photoMatchesShown": true
+ },
+ "sena-vantage-mesh-jacket": {
+  "shown": "Black/White",
+  "base": "#1f1f1f",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 4.4,
+  "photoMatchesShown": true
+ },
+ "shoei-circuit-adventure-jacket": {
+  "shown": "Black",
+  "base": "#0c0c0d",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 6.0,
+  "photoMatchesShown": true
+ },
+ "shoei-vantage-leather-jacket": {
+  "shown": "Grey",
+  "base": "#272726",
+  "accent": "#a38f74",
+  "accentShare": 0.233,
+  "twoTone": true,
+  "matchDE": 17.6,
+  "photoMatchesShown": true
+ },
+ "sidi-horizon-touring-jacket": {
+  "shown": "Black/Red",
+  "base": "#1c1b1a",
+  "accent": "#615954",
+  "accentShare": 0.169,
+  "twoTone": true,
+  "matchDE": 4.1,
+  "photoMatchesShown": true
+ },
+ "sw-motech-apex-touring-jacket": {
+  "shown": "Sand",
+  "base": "#af9e86",
+  "accent": "#645d42",
+  "accentShare": 0.218,
+  "twoTone": true,
+  "matchDE": 18.6,
+  "photoMatchesShown": true
+ },
+ "sw-motech-vector-rain-gear": {
+  "shown": "Black/White",
+  "base": "#313132",
+  "accent": "#cccbce",
+  "accentShare": 0.152,
+  "twoTone": true,
+  "matchDE": 11.9,
+  "photoMatchesShown": true
+ },
+ "tcx-horizon-rain-gear": {
+  "shown": "Navy",
+  "base": "#262e3e",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 7.3,
+  "photoMatchesShown": true
+ },
+ "tcx-circuit-touring-jacket": {
+  "shown": "Black/White",
+  "base": "#232323",
+  "accent": "#dbdcdb",
+  "accentShare": 0.15,
+  "twoTone": true,
+  "matchDE": 5.9,
+  "photoMatchesShown": true
+ },
+ "agv-horizon-chest-protector": {
+  "shown": "Grey",
+  "base": "#ccccce",
+  "accent": "#090909",
+  "accentShare": 0.296,
+  "twoTone": true,
+  "matchDE": 50.2,
+  "photoMatchesShown": false
+ },
+ "alpinestars-vector-chest-protector": {
+  "shown": "Olive",
+  "base": "#827351",
+  "accent": "#3c361e",
+  "accentShare": 0.178,
+  "twoTone": true,
+  "matchDE": 14.6,
+  "photoMatchesShown": true
+ },
+ "alpinestars-nomad-body-armor": {
+  "shown": "Black/White",
+  "base": "#1c1c1c",
+  "accent": "#d6d6d6",
+  "accentShare": 0.22,
+  "twoTone": true,
+  "matchDE": 3.5,
+  "photoMatchesShown": true
+ },
+ "arai-circuit-chest-protector": {
+  "shown": "Black",
+  "base": "#1f1f1e",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 4.9,
+  "photoMatchesShown": true
+ },
+ "arai-horizon-body-armor": {
+  "shown": "Olive",
+  "base": "#54503d",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 9.4,
+  "photoMatchesShown": true
+ },
+ "dainese-nomad-chest-protector": {
+  "shown": "Black",
+  "base": "#0a0b0c",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 6.3,
+  "photoMatchesShown": true
+ },
+ "dainese-vantage-body-armor": {
+  "shown": "Black/Red",
+  "base": "#0b0908",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 7.2,
+  "photoMatchesShown": true
+ },
+ "forma-horizon-back-protector": {
+  "shown": "Black/Red",
+  "base": "#242324",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 5.8,
+  "photoMatchesShown": true
+ },
+ "forma-apex-body-armor": {
+  "shown": "Black/White",
+  "base": "#1a1a18",
+  "accent": "#5e5b4c",
+  "accentShare": 0.176,
+  "twoTone": true,
+  "matchDE": 4.6,
+  "photoMatchesShown": true
+ },
+ "held-vantage-armored-shirt": {
+  "shown": "Navy",
+  "base": "#131517",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 19.8,
+  "photoMatchesShown": true
+ },
+ "held-nomad-back-protector": {
+  "shown": "Olive",
+  "base": "#5f5e4d",
+  "accent": "#21201b",
+  "accentShare": 0.155,
+  "twoTone": true,
+  "matchDE": 10.2,
+  "photoMatchesShown": true
+ },
+ "puig-apex-back-protector": {
+  "shown": "Olive",
+  "base": "#62573a",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 7.4,
+  "photoMatchesShown": true
+ },
+ "puig-vector-armored-shirt": {
+  "shown": "Black/White",
+  "base": "#111111",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 4.8,
+  "photoMatchesShown": true
+ },
+ "randg-vector-back-protector": {
+  "shown": "Navy",
+  "base": "#262a39",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 7.8,
+  "photoMatchesShown": true
+ },
+ "randg-nomad-armored-shirt": {
+  "shown": "Black/Red",
+  "base": "#292827",
+  "accent": "#877f71",
+  "accentShare": 0.111,
+  "twoTone": true,
+  "matchDE": 8.4,
+  "photoMatchesShown": true
+ },
+ "rev-it-apex-chest-protector": {
+  "shown": "Navy",
+  "base": "#242830",
+  "accent": "#64656a",
+  "accentShare": 0.201,
+  "twoTone": true,
+  "matchDE": 12.6,
+  "photoMatchesShown": true
+ },
+ "rev-it-vector-body-armor": {
+  "shown": "Black",
+  "base": "#0c0c0c",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 6.2,
+  "photoMatchesShown": true
+ },
+ "shoei-circuit-body-armor": {
+  "shown": "Grey",
+  "base": "#3f4043",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 6.1,
+  "photoMatchesShown": true
+ },
+ "shoei-vantage-chest-protector": {
+  "shown": "Black/White",
+  "base": "#141412",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 5.0,
+  "photoMatchesShown": true
+ },
+ "sidi-horizon-armored-shirt": {
+  "shown": "Black",
+  "base": "#0b0d11",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 5.2,
+  "photoMatchesShown": true
+ },
+ "sidi-circuit-back-protector": {
+  "shown": "Grey",
+  "base": "#dadada",
+  "accent": "#333333",
+  "accentShare": 0.258,
+  "twoTone": true,
+  "matchDE": 55.2,
+  "photoMatchesShown": false
+ },
+ "sw-motech-apex-armored-shirt": {
+  "shown": "Black",
+  "base": "#1a1a18",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 4.6,
+  "photoMatchesShown": true
+ },
+ "tcx-vantage-back-protector": {
+  "shown": "Black",
+  "base": "#0c0b0c",
+  "accent": null,
+  "accentShare": 0.0,
+  "twoTone": false,
+  "matchDE": 6.3,
+  "photoMatchesShown": true
+ },
+ "tcx-circuit-armored-shirt": {
+  "shown": "Olive",
+  "base": "#726546",
+  "accent": "#ac946c",
+  "accentShare": 0.263,
+  "twoTone": true,
+  "matchDE": 10.0,
+  "photoMatchesShown": true
+ }
+}

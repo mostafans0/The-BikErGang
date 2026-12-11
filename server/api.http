@@ -1,0 +1,309 @@
+### The BikErGang API — executable collection
+###
+### Open in VS Code with the "REST Client" extension (humao.rest-client) and
+### click "Send Request" above each block, top to bottom.
+### Cookies are remembered between requests, so signing in once is enough.
+###
+### Before you start:   npm run seed   and   npm start
+### The demo password is read from server/.env (DEMO_PASSWORD) — it is not
+### written in this file.
+
+@base = http://localhost:4000
+@password = {{$dotenv DEMO_PASSWORD}}
+
+### 0. Health
+GET {{base}}/api/health
+
+###############################################################################
+### AUTHENTICATION
+###############################################################################
+
+### 1. Register — REJECTED: invalid input (400, per-field messages)
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "", "email": "not-an-email", "password": "short" }
+
+### 2. Login — REJECTED: wrong password (401)
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "rider@example.test", "password": "definitely-not-the-password" }
+
+### 3. UNAUTHORIZED: a protected route with no session (401)
+###    (send this before logging in, or after block 20)
+GET {{base}}/api/motorcycles
+
+### 4. Login as the demo rider (200, sets the httpOnly session cookie)
+# @name login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "rider@example.test", "password": "{{password}}" }
+
+### 5. Who am I (200; `user` is null when signed out)
+GET {{base}}/api/auth/me
+
+###############################################################################
+### MOTORCYCLES (garage) — create, read, update, delete
+###############################################################################
+
+### 6. READ: list my motorcycles (200)
+GET {{base}}/api/motorcycles
+
+### 7. CREATE a motorcycle (201)
+# @name createMoto
+POST {{base}}/api/motorcycles
+Content-Type: application/json
+
+{ "year": 2024, "make": "Triumph", "model": "Trident 660", "category": "Naked", "engineCc": 660 }
+
+### 8. CREATE — REJECTED: invalid data (400)
+POST {{base}}/api/motorcycles
+Content-Type: application/json
+
+{ "year": 1800, "make": "Y", "model": "", "category": "Spaceship" }
+
+### 9. CREATE — REJECTED: the same bike twice (409)
+POST {{base}}/api/motorcycles
+Content-Type: application/json
+
+{ "year": 2024, "make": "triumph", "model": "trident 660", "category": "Naked" }
+
+### 10. READ one (200)
+GET {{base}}/api/motorcycles/{{createMoto.response.body.motorcycle.id}}
+
+### 11. UPDATE it (200)
+PATCH {{base}}/api/motorcycles/{{createMoto.response.body.motorcycle.id}}
+Content-Type: application/json
+
+{ "model": "Trident 660 Special", "isActive": true }
+
+### 12. DELETE it (204) — sending it again gives 404
+DELETE {{base}}/api/motorcycles/{{createMoto.response.body.motorcycle.id}}
+
+###############################################################################
+### OUTFITS — create, read, update, delete (validated and scored by the server)
+###############################################################################
+
+### 13. CREATE an outfit (201). The response includes the server's scores.
+# @name createOutfit
+POST {{base}}/api/outfits
+Content-Type: application/json
+
+{
+  "name": "API demo outfit",
+  "measurements": { "heightCm": 180, "chestCm": 100, "waistCm": 86, "hipCm": 98 },
+  "items": [
+    { "slot": "jacket", "productSlug": "agv-horizon-leather-jacket", "colorName": "Navy", "size": "M" },
+    { "slot": "pants", "productSlug": "agv-apex-riding-trouser", "colorName": "Black/Red", "size": "M" },
+    { "slot": "boots", "productSlug": "tcx-nomad-touring-boot", "colorName": "Grey", "size": "43" }
+  ]
+}
+
+### 14. CREATE — REJECTED: a size this product is not stocked in (400)
+POST {{base}}/api/outfits
+Content-Type: application/json
+
+{
+  "name": "Bad size",
+  "measurements": { "heightCm": 180, "chestCm": 100, "waistCm": 86, "hipCm": 98 },
+  "items": [ { "slot": "jacket", "productSlug": "agv-horizon-leather-jacket", "colorName": "Navy", "size": "XXL" } ]
+}
+
+### 15. CREATE — REJECTED: the client may not supply its own scores (400)
+POST {{base}}/api/outfits
+Content-Type: application/json
+
+{
+  "name": "Cheat",
+  "measurements": { "heightCm": 180, "chestCm": 100, "waistCm": 86, "hipCm": 98 },
+  "items": [ { "slot": "jacket", "productSlug": "agv-horizon-leather-jacket", "colorName": "Navy", "size": "M" } ],
+  "scores": { "overall": 100 }
+}
+
+### 16. READ: list my outfits (200)
+GET {{base}}/api/outfits
+
+### 17. UPDATE: rename (200)
+PATCH {{base}}/api/outfits/{{createOutfit.response.body.outfit.id}}
+Content-Type: application/json
+
+{ "name": "API demo outfit (renamed)" }
+
+### 18. UPDATE: a jacket two sizes too small — the fit score drops (200)
+PATCH {{base}}/api/outfits/{{createOutfit.response.body.outfit.id}}
+Content-Type: application/json
+
+{
+  "items": [
+    { "slot": "jacket", "productSlug": "agv-horizon-leather-jacket", "colorName": "Navy", "size": "XS" },
+    { "slot": "pants", "productSlug": "agv-apex-riding-trouser", "colorName": "Black/Red", "size": "M" }
+  ]
+}
+
+###############################################################################
+### CART — persistent, one line per variant, priced by the server
+### (signed in as the demo rider from block 4; block 13 has created an outfit)
+###############################################################################
+
+### C1. READ my cart (200): items, server-computed lineTotal / subtotal
+GET {{base}}/api/cart
+
+### C2. CREATE a line (201 — or 200 if this variant was already in the cart:
+###     its quantity goes up, clamped at 99)
+# @name cartAdd
+POST {{base}}/api/cart/items
+Content-Type: application/json
+
+{ "productSlug": "agv-horizon-leather-jacket", "color": "Navy", "size": "M", "quantity": 2 }
+
+### C3. CREATE the same variant again (200, "created": false, quantity 3)
+POST {{base}}/api/cart/items
+Content-Type: application/json
+
+{ "productSlug": "agv-horizon-leather-jacket", "color": "Navy", "size": "M" }
+
+### C4. CREATE — REJECTED: missing size (400; the product is sold in sizes)
+POST {{base}}/api/cart/items
+Content-Type: application/json
+
+{ "productSlug": "agv-horizon-leather-jacket", "color": "Navy" }
+
+### C5. CREATE — REJECTED: a colour and size the product does not come in (400)
+POST {{base}}/api/cart/items
+Content-Type: application/json
+
+{ "productSlug": "agv-horizon-leather-jacket", "color": "Hot Pink", "size": "XXL" }
+
+### C6. CREATE — REJECTED: unknown product (400)
+POST {{base}}/api/cart/items
+Content-Type: application/json
+
+{ "productSlug": "no-such-product", "color": "Black", "size": "M" }
+
+### C7. CREATE — REJECTED: quantity 0, a fraction, or a client-supplied price (400)
+POST {{base}}/api/cart/items
+Content-Type: application/json
+
+{ "productSlug": "agv-horizon-leather-jacket", "color": "Navy", "size": "M", "quantity": 1.5, "unitPrice": 1 }
+
+### C8. UPDATE the quantity (200)
+PATCH {{base}}/api/cart/items/{{cartAdd.response.body.item.id}}
+Content-Type: application/json
+
+{ "quantity": 5 }
+
+### C9. UPDATE — REJECTED: quantity out of range (400)
+PATCH {{base}}/api/cart/items/{{cartAdd.response.body.item.id}}
+Content-Type: application/json
+
+{ "quantity": 100 }
+
+### C10. UPDATE — REJECTED: malformed line id (400)
+PATCH {{base}}/api/cart/items/not-a-uuid
+Content-Type: application/json
+
+{ "quantity": 1 }
+
+### C11. UPDATE the size (200). If that variant were already a line, the two
+###      lines would merge ("merged": true).
+PATCH {{base}}/api/cart/items/{{cartAdd.response.body.item.id}}
+Content-Type: application/json
+
+{ "size": "L" }
+
+### C12. ADD AN OUTFIT in one transaction (200): pieces already in the cart are
+###      "skipped" (not increased); new ones are "added" with quantity 1.
+POST {{base}}/api/cart/outfit
+Content-Type: application/json
+
+{
+  "items": [
+    { "productSlug": "agv-horizon-leather-jacket", "color": "Navy", "size": "L" },
+    { "productSlug": "agv-apex-riding-trouser", "color": "Black/Red", "size": "M" }
+  ]
+}
+
+### C13. ADD AN OUTFIT — REJECTED: one invalid piece → 400 and NOTHING is added
+POST {{base}}/api/cart/outfit
+Content-Type: application/json
+
+{
+  "items": [
+    { "productSlug": "agv-horizon-leather-jacket", "color": "Navy", "size": "XS" },
+    { "productSlug": "agv-apex-riding-trouser", "color": "Black/Red", "size": "XXXL" }
+  ]
+}
+
+### C14. ADD A SAVED OUTFIT by id (200): the outfit from block 13. Pieces
+###      already in the cart are skipped.
+POST {{base}}/api/cart/outfit
+Content-Type: application/json
+
+{ "outfitId": "{{createOutfit.response.body.outfit.id}}" }
+
+### C15. DELETE a line (204). Sending it again gives 404.
+DELETE {{base}}/api/cart/items/{{cartAdd.response.body.item.id}}
+
+### C16. CLEAR the cart (204) — optional; skip it to keep items for the
+###      ownership blocks C17–C18 (they need block C2's line to exist: re-send C2).
+DELETE {{base}}/api/cart
+
+### 19. DELETE the outfit from block 13 (204)
+DELETE {{base}}/api/outfits/{{createOutfit.response.body.outfit.id}}
+
+###############################################################################
+### SESSIONS AND OWNERSHIP
+###############################################################################
+
+### 20. Logout (204): clears the cookie and revokes the token.
+###     Now re-send block 3: 401.
+POST {{base}}/api/auth/logout
+
+### 21. OWNERSHIP, step 1 — sign in as the demo rider and note a motorcycle id
+# @name riderLogin
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "rider@example.test", "password": "{{password}}" }
+
+### 22. OWNERSHIP, step 2 — the rider's own garage
+# @name riderGarage
+GET {{base}}/api/motorcycles
+
+### 23. OWNERSHIP, step 3 — sign in as the SECOND demo account
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "second@example.test", "password": "{{password}}" }
+
+### 24. OWNERSHIP, step 4 — the second account asks for the first one's bike: 404
+GET {{base}}/api/motorcycles/{{riderGarage.response.body.motorcycles[0].id}}
+
+### 25. …and cannot change or delete it either: 404
+PATCH {{base}}/api/motorcycles/{{riderGarage.response.body.motorcycles[0].id}}
+Content-Type: application/json
+
+{ "model": "Not mine" }
+
+### C17. CART OWNERSHIP — still signed in as the SECOND account: the rider's
+###      cart line (from block C2; re-send C2 as the rider first if you deleted it)
+###      cannot be changed or deleted: 404, same as a line that does not exist.
+PATCH {{base}}/api/cart/items/{{cartAdd.response.body.item.id}}
+Content-Type: application/json
+
+{ "quantity": 1 }
+
+### C18. …nor deleted: 404
+DELETE {{base}}/api/cart/items/{{cartAdd.response.body.item.id}}
+
+### C19. CART UNAUTHORIZED — an invalid / forged session token: 401
+GET {{base}}/api/cart
+Cookie: bg_session=not-a-real-token
+
+### C20. CART UNAUTHORIZED — sign out, then read the cart with no session: 401
+POST {{base}}/api/auth/logout
+
+###
+GET {{base}}/api/cart
